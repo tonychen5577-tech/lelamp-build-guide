@@ -14,7 +14,7 @@
   <rect x="2" y="2" width="1196" height="716" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
 
   <text x="40" y="54" font-size="28" font-weight="700" fill="#f3f4f6">OV2640 Lens Selection: 65° Short Lens vs. Wide Fisheye Lens</text>
-  <text x="40" y="86" font-size="18" fill="#9ca3af">Lamp Diffuser Ø108.5 mm / Center Cutout Ø14 mm · Typical Desk Distance 400–600 mm</text>
+  <text x="40" y="86" font-size="18" fill="#9ca3af">ESP32-CAM sits recessed behind the Ø108.5 mm diffuser, viewing through Ø14 mm cutout</text>
 
   <!-- Left: 65° Short Lens -->
   <g transform="translate(36, 114)">
@@ -23,18 +23,18 @@
 
     <g transform="translate(20, 58)">
       <rect width="512" height="210" rx="8" fill="#111827" stroke="#334155" />
-      <text x="16" y="30" font-size="17" font-weight="700" fill="#cbd5e1">Mechanical Fit: Flush Inside Ø14 mm Cutout</text>
+      <text x="16" y="30" font-size="17" font-weight="700" fill="#cbd5e1">Optical Path: 65° Cone Clears Ø14 mm Cutout</text>
 
-      <rect x="190" y="52" width="14" height="136" rx="3" fill="#e2e8f0" fill-opacity="0.8" />
-      <rect x="190" y="96" width="14" height="48" fill="#111827" />
-      <text x="148" y="74" font-size="16" fill="#94a3b8" text-anchor="end">Diffuser</text>
+      <rect x="240" y="48" width="14" height="138" rx="3" fill="#e2e8f0" fill-opacity="0.85" />
+      <rect x="240" y="94" width="14" height="46" fill="#111827" />
+      <text x="247" y="42" font-size="15" fill="#94a3b8" text-anchor="middle">Ø14mm Cutout</text>
 
-      <rect x="120" y="84" width="32" height="72" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-      <rect x="152" y="102" width="44" height="36" rx="4" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+      <rect x="70" y="82" width="32" height="72" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+      <rect x="102" y="102" width="36" height="32" rx="4" fill="#0f172a" stroke="#34d399" stroke-width="2" />
 
-      <polygon points="196,120 470,48 470,192" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-width="2" stroke-dasharray="6,4" />
-      <text x="355" y="126" font-size="18" font-weight="700" fill="#34d399">FOV ≈ 65°</text>
-      <text x="20" y="192" font-size="16" fill="#34d399">Zero protrusion; leaves rear space for MP1584EN</text>
+      <polygon points="138,118 480,54 480,182" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-width="2" stroke-dasharray="6,4" />
+      <text x="365" y="124" font-size="18" font-weight="700" fill="#34d399">FOV ≈ 65°</text>
+      <text x="20" y="196" font-size="16" fill="#34d399">Unobstructed FOV cone with zero aperture vignetting</text>
     </g>
 
     <g transform="translate(20, 286)">
@@ -43,7 +43,7 @@
       <text x="16" y="72" font-size="17" fill="#e5e7eb">• Horizontal FOV width: ~550–650 mm</text>
       <text x="16" y="106" font-size="17" fill="#e5e7eb">• Framing: Covers desk workspace &amp; user face</text>
       <text x="16" y="140" font-size="17" fill="#e5e7eb">• Distortion: Low edge distortion, straight lines</text>
-      <text x="16" y="174" font-size="17" fill="#e5e7eb">• Pixel density: High target-to-frame ratio</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• Option: Extended-FPC 65° moves closer to hole</text>
       <text x="16" y="212" font-size="17" font-weight="700" fill="#34d399">Result: No unwarping needed on ESP32</text>
     </g>
   </g>
@@ -55,27 +55,29 @@
 
     <g transform="translate(20, 58)">
       <rect width="512" height="210" rx="8" fill="#111827" stroke="#334155" />
-      <text x="16" y="30" font-size="17" font-weight="700" fill="#cbd5e1">Mechanical Fit: Barrel Too Long &amp; Wide</text>
+      <text x="16" y="30" font-size="17" font-weight="700" fill="#cbd5e1">Optical Path: Wide Cone Clipped by Ø14 mm Rim</text>
 
-      <rect x="190" y="52" width="14" height="136" rx="3" fill="#e2e8f0" fill-opacity="0.8" />
-      <rect x="190" y="96" width="14" height="48" fill="#111827" />
+      <rect x="240" y="48" width="14" height="138" rx="3" fill="#e2e8f0" fill-opacity="0.85" />
+      <rect x="240" y="94" width="14" height="46" fill="#111827" />
 
-      <rect x="105" y="84" width="32" height="72" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-      <rect x="137" y="94" width="95" height="52" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="2" />
+      <rect x="70" y="82" width="32" height="72" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+      <rect x="102" y="96" width="44" height="44" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="2" />
 
-      <polygon points="232,120 350,42 350,198" fill="#ef4444" fill-opacity="0.16" stroke="#f87171" stroke-width="2" stroke-dasharray="6,4" />
-      <text x="355" y="126" font-size="18" font-weight="700" fill="#f87171">FOV 160°</text>
-      <text x="20" y="192" font-size="16" fill="#f87171">Protrudes past window &amp; crowds internal wiring</text>
+      <polygon points="146,118 240,52 240,184" fill="#ef4444" fill-opacity="0.28" stroke="#f87171" stroke-width="2" stroke-dasharray="6,4" />
+      <line x1="254" y1="94" x2="460" y2="62" stroke="#f87171" stroke-width="2" stroke-dasharray="4,4" />
+      <line x1="254" y1="140" x2="460" y2="172" stroke="#f87171" stroke-width="2" stroke-dasharray="4,4" />
+      <text x="325" y="124" font-size="17" font-weight="700" fill="#f87171">Clipped by Diffuser</text>
+      <text x="20" y="196" font-size="16" fill="#f87171">Causes dark edge vignetting &amp; stray LED glare</text>
     </g>
 
     <g transform="translate(20, 286)">
       <rect width="512" height="242" rx="8" fill="#111827" stroke="#334155" />
       <text x="16" y="34" font-size="18" font-weight="700" fill="#f87171">Optical Drawbacks (at 500 mm)</text>
-      <text x="16" y="72" font-size="17" fill="#e5e7eb">• Excess FOV: Captures wall &amp; desk clutter</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• Vignetting: Diffuser rear blocks wide cone</text>
       <text x="16" y="106" font-size="17" fill="#e5e7eb">• Severe barrel distortion at frame edges</text>
-      <text x="16" y="140" font-size="17" fill="#e5e7eb">• Glare risk from shade inner reflections</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• Stray glare from internal shade reflections</text>
       <text x="16" y="174" font-size="17" fill="#e5e7eb">• Low target pixel count for faces/hands</text>
-      <text x="16" y="212" font-size="17" font-weight="700" fill="#f87171">Result: Extra calibration &amp; fit interference</text>
+      <text x="16" y="212" font-size="17" font-weight="700" fill="#f87171">Result: Worse usable view than 65° short lens</text>
     </g>
   </g>
 
