@@ -1,0 +1,64 @@
+# LeLamp Build Guide (5-DOF Embodied AI Robotic Lamp)
+
+[中文文档 (Chinese)](./README.zh-CN.md) | [Full Illustrated Manual (EN)](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/) | [完整图文专栏 (中文)](https://ansv.net/knowledge-base/5dof-robotic-lamp/)
+
+Step-by-step hardware build guide, verified BOM, wiring diagrams, bench debugging checklists, 3D-printing profiles, and future firmware/vision extensions for the **5-DOF LeLamp** desktop robotic lamp, based on upstream [`norma-core/norma-core`](https://github.com/norma-core/norma-core).
+
+---
+
+## Why This Repo?
+
+The upstream `norma-core` repository provides the firmware source and STL files, but builders often get stuck on undocumented hardware details during bench testing and assembly:
+- USB-C PD 12V trigger boards dropping to **9V** on phone chargers without a `12V⎓3A` PDO profile
+- Adjustable `MP1584EN` buck converters drifting to 12V under vibration (must use **fixed 5V** resistor-divider version)
+- Feetech `STS3215` default **1,000,000 (1M)** baud rate vs. FD software default `115200` timeout
+- `CH340` downloader `DTR/RTS` holding `IO0` low when serial monitor is open
+- Avoiding the corner **`GND/R`** pin on ESP32-CAM (holds MCU in reset with flash LED stuck on) and **`IO14` vs `IO4`** miswiring
+
+This repository organizes all verified diagrams, BOM notes, and future `.3mf` slicing profiles, Web UI improvements, and vision tracking experiments in one place.
+
+---
+
+## Repository Structure
+
+```text
+lelamp-build-guide/
+├── README.md                      # Project overview (English)
+├── README.zh-CN.md                # Project overview (Chinese)
+├── bom/bom-checklist.md           # Verified BOM, unit prices & procurement pitfalls
+├── diagrams/                      # High-readability ZH & EN vector wiring/SOP diagrams
+├── docs/bench-debug-checklist.md  # Quick bench test & troubleshooting reference
+├── slicing/                       # Voron 2.4 / OrcaSlicer .3mf profiles (upcoming)
+├── firmware/                      # Future Web UI & control enhancements
+└── vision/                        # Future OpenCV / edge vision tracking experiments
+```
+
+---
+
+## Full Illustrated Handbook (ansv.net)
+
+| Phase | Chapter | Link |
+| :---: | :--- | :--- |
+| **1.1** | System Architecture: Serial Bus Servos & Embodied Interaction | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/01-system-architecture/) |
+| **1.2** | Power & Control Topology: Half-Duplex Bus & Type-C PD 12V | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/01b-power-and-control-topology/) |
+| **1.3** | 5-DOF Kinematics & Workspace: Joint Roles, Reach & Ticks | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/01c-5dof-kinematics-and-workspace/) |
+| **2.1** | ¥731 End-to-End Hardware Selection & Pitfall-Free BOM | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/) |
+| **4.2** | Pre-Assembly: FD Servo ID Flashing, 2047 Centering & Bus Test | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04b-servo-id-calibration-and-power-on-test/) |
+| **4.3** | ESP32-CAM Firmware, 5V Buck, WS2812B & Bench Integration | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04c-esp32-firmware-and-servo-driver/) |
+
+---
+
+## Quick Preview: Architecture & ESP32-CAM Wiring
+
+![5-DOF System Architecture](./diagrams/fig01-system-architecture-en.svg)
+
+![ESP32-CAM Pinout Wiring & Five Bench Debug Cases](./diagrams/fig43-05-esp32-wiring-and-debugging-cases-en.svg)
+
+---
+
+## Credits & License
+
+- **Upstream Hardware & Firmware**: [`norma-core/norma-core`](https://github.com/norma-core/norma-core)
+- **Feetech FD Debug Tool & CH341SER Driver**: Official Gitee [`ftservo/fddebug`](https://gitee.com/ftservo/fddebug)
+- **Author**: Tony Chen (ANSV — Actuator Numerical Simulation & Validation · [ansv.net](https://ansv.net/))
+- **License**: Documentation and diagrams in this repository are licensed under [MIT](./LICENSE).

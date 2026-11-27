@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="1600" height="840" fill="#0b0f19"/>
+  <text x="800" y="55" font-size="32" font-weight="900" fill="#f8fafc" text-anchor="middle">12V PD 诱骗级联供电、双级稳压滤波与 3.3V/5V 保护拓扑</text>
+  <text x="800" y="92" font-size="20" fill="#94a3b8" text-anchor="middle">隔离 12V 大电流冲击与 5V 精密逻辑轨：65W GaN PD → 12V 主干 → 固定 5V 降压 → 防 Brownout 电容</text>
+
+  <!-- 65W GaN PD -->
+  <g transform="translate(60, 150)">
+    <rect width="230" height="170" rx="16" fill="#131c2e" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="115" y="46" font-size="22" font-weight="800" fill="#38bdf8" text-anchor="middle">65W GaN PD 头</text>
+    <text x="115" y="84" font-size="18" fill="#cbd5e1" text-anchor="middle">支持 12V / 3A PDO</text>
+    <text x="115" y="120" font-size="16" fill="#94a3b8" text-anchor="middle">严禁用 18W/20W 旧头</text>
+    <text x="115" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">C-to-C ≥3A 线材</text>
+  </g>
+
+  <line x1="290" y1="235" x2="360" y2="235" stroke="#38bdf8" stroke-width="4"/>
+
+  <!-- PDC004 -->
+  <g transform="translate(360, 150)">
+    <rect width="260" height="170" rx="16" fill="#131c2e" stroke="#10b981" stroke-width="2.5"/>
+    <text x="130" y="46" font-size="22" font-weight="800" fill="#34d399" text-anchor="middle">PDC004-PD-12V</text>
+    <text x="130" y="84" font-size="18" fill="#cbd5e1" text-anchor="middle">底座固定 12V 诱骗</text>
+    <text x="130" y="120" font-size="16" fill="#6ee7b7" text-anchor="middle">禁买可调拨码版防误触 20V</text>
+    <text x="130" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">底座仅 1 根供电线入臂</text>
+  </g>
+
+  <!-- 12V Bus through arm -->
+  <line x1="620" y1="235" x2="1520" y2="235" stroke="#f59e0b" stroke-width="5"/>
+  <text x="1070" y="216" font-size="19" font-weight="800" fill="#fbbf24" text-anchor="middle">12V 动力母线穿臂上行（静态 ~1.0A · 多轴加速 2.0~3.5A · 单轴堵转峰值 2.7A）</text>
+
+  <!-- J1 -> J5 Chain -->
+  <g transform="translate(670, 275)">
+    <rect width="500" height="135" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <line x1="250" y1="-40" x2="250" y2="0" stroke="#f59e0b" stroke-width="3"/>
+    <text x="250" y="40" font-size="22" font-weight="800" fill="#fbbf24" text-anchor="middle">J1 → J2 → J3 → J4 → J5 舵机菊花链</text>
+    <text x="250" y="76" font-size="18" fill="#e2e8f0" text-anchor="middle">5264-3P 延长线逐级串联（12V 极限耐压 14V）</text>
+    <text x="250" y="108" font-size="17" fill="#fda4af" text-anchor="middle">注意：每级接插件接触电阻约 20~30mΩ，全臂需留足线径裕量</text>
+  </g>
+
+  <!-- Branch down at Lamp Head to MP1584EN -->
+  <line x1="1320" y1="235" x2="1320" y2="470" stroke="#f59e0b" stroke-width="4"/>
+
+  <g transform="translate(1150, 470)">
+    <rect width="340" height="170" rx="16" fill="#131c2e" stroke="#10b981" stroke-width="2.5"/>
+    <text x="170" y="46" font-size="22" font-weight="800" fill="#34d399" text-anchor="middle">MP1584EN 固定 5V</text>
+    <text x="170" y="84" font-size="18" fill="#cbd5e1" text-anchor="middle">12V → 5.00V (±0.1V) 3A</text>
+    <text x="170" y="118" font-size="16" fill="#6ee7b7" text-anchor="middle">贴片分压锁死输出，抗关节震动</text>
+    <text x="170" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">稳压隔离舵机启停大电流波动</text>
+  </g>
+
+  <!-- 5V rail to ESP32-CAM and WS2812B -->
+  <line x1="1150" y1="555" x2="760" y2="555" stroke="#34d399" stroke-width="4"/>
+  <text x="955" y="538" font-size="18" font-weight="800" fill="#34d399" text-anchor="middle">5.0V 逻辑与灯效分支</text>
+
+  <!-- Brownout Capacitor -->
+  <g transform="translate(830, 590)">
+    <rect width="260" height="110" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="130" y="38" font-size="18" font-weight="800" fill="#38bdf8" text-anchor="middle">防 Brownout 储能电容</text>
+    <text x="130" y="68" font-size="17" fill="#e2e8f0" text-anchor="middle">100μF~470μF (≥10V)</text>
+    <text x="130" y="94" font-size="15" fill="#94a3b8" text-anchor="middle">就近并焊于 5V/GND 引脚</text>
+  </g>
+  <line x1="960" y1="555" x2="960" y2="590" stroke="#38bdf8" stroke-width="3"/>
+
+  <!-- ESP32-CAM -->
+  <g transform="translate(460, 470)">
+    <rect width="300" height="170" rx="16" fill="#131c2e" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="150" y="44" font-size="22" font-weight="800" fill="#38bdf8" text-anchor="middle">ESP32-CAM（接入 5V 脚）</text>
+    <text x="150" y="82" font-size="17" fill="#cbd5e1" text-anchor="middle">WiFi 发射峰值 300~500mA</text>
+    <text x="150" y="116" font-size="17" fill="#fda4af" text-anchor="middle">严禁误插 3V3 引脚（必烧）</text>
+    <text x="150" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">GPIO13 (3.3V) → 330Ω 电阻</text>
+  </g>
+
+  <!-- 330 Ohm Resistor to WS2812B -->
+  <line x1="460" y1="555" x2="350" y2="555" stroke="#c084fc" stroke-width="4"/>
+  <rect x="372" y="538" width="66" height="34" rx="6" fill="#1e293b" stroke="#c084fc" stroke-width="2"/>
+  <text x="405" y="561" font-size="16" font-weight="800" fill="#e9d5ff" text-anchor="middle">330Ω</text>
+
+  <g transform="translate(60, 470)">
+    <rect width="290" height="170" rx="16" fill="#131c2e" stroke="#c084fc" stroke-width="2.5"/>
+    <text x="145" y="44" font-size="22" font-weight="800" fill="#c084fc" text-anchor="middle">WS2812B 47 珠灯带</text>
+    <text x="145" y="82" font-size="17" fill="#cbd5e1" text-anchor="middle">全白峰值 2.82A（需限流 60%）</text>
+    <text x="145" y="116" font-size="16" fill="#e9d5ff" text-anchor="middle">330Ω 消振铃 + 可选 1N4148 降压</text>
+    <text x="145" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">解决 3.3V 驱动 5V 首珠花屏</text>
+  </g>
+
+  <!-- Bottom Notice Bar -->
+  <rect x="60" y="730" width="1430" height="72" rx="12" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="775" y="773" font-size="19" font-weight="700" fill="#cbd5e1" text-anchor="middle">工程核心原则：12V 动力大电流在底座→连杆主干内消化，5V 降压仅放在灯头末端就近供脑，动力噪声与控制信号物理分区</text>
+</svg>

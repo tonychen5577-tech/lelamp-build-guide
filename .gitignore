@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+include/config.h
+.pio/
+__pycache__/

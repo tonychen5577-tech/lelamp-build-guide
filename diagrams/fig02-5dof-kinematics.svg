@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 950" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="950" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1596" height="946" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <text x="80" y="70" font-size="28" font-weight="700" fill="#f3f4f6" letter-spacing="1">5-DOF 桌面机器人台灯：运动学骨架与关节自由度分布</text>
+  <text x="80" y="105" font-size="16" fill="#9ca3af">基于 5× 飞特 STS3215 串行总线舵机 (12V 30kg.cm) · 双 130mm 连杆与 110mm 拟人化灯罩</text>
+
+  <!-- 左侧：机械臂结构示意图 -->
+  <g transform="translate(60, 150)">
+    <rect width="760" height="680" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <text x="30" y="40" font-size="16" font-weight="700" fill="#38bdf8">机械臂多杆侧视示意模型 (Kinematic Chain)</text>
+
+    <!-- 底座基础 -->
+    <rect x="80" y="580" width="280" height="40" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2" />
+    <text x="220" y="605" font-size="14" fill="#94a3b8" text-anchor="middle">配重底座舱 (Ø160mm · ~585g 配重螺栓)</text>
+
+    <!-- 运动杆件实体 (模拟连杆) -->
+    <!-- 连杆 1：底座转塔 (J1 Yaw -> J2 Shoulder) -->
+    <line x1="220" y1="580" x2="220" y2="480" stroke="#334155" stroke-width="28" stroke-linecap="round" />
+    <line x1="220" y1="580" x2="220" y2="480" stroke="#0284c7" stroke-width="14" stroke-linecap="round" />
+
+    <!-- 连杆 2：大臂 Link 1 (130mm) -->
+    <line x1="220" y1="480" x2="380" y2="300" stroke="#334155" stroke-width="26" stroke-linecap="round" />
+    <line x1="220" y1="480" x2="380" y2="300" stroke="#0ea5e9" stroke-width="12" stroke-linecap="round" />
+    <text x="275" y="375" font-size="13" fill="#cbd5e1" font-weight="600" transform="rotate(-48 275 375)">大臂连杆 (130mm)</text>
+
+    <!-- 连杆 3：前臂 Link 2 (130mm) -->
+    <line x1="380" y1="300" x2="570" y2="280" stroke="#334155" stroke-width="24" stroke-linecap="round" />
+    <line x1="380" y1="300" x2="570" y2="280" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" />
+    <text x="460" y="270" font-size="13" fill="#cbd5e1" font-weight="600">前臂连杆 (130mm)</text>
+
+    <!-- 连杆 4：颈部与灯罩 (110mm Shade) -->
+    <line x1="570" y1="280" x2="640" y2="220" stroke="#334155" stroke-width="20" stroke-linecap="round" />
+    <line x1="570" y1="280" x2="640" y2="220" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round" />
+
+    <!-- 灯头示意形状 -->
+    <path d="M 620 180 L 710 240 L 680 290 L 590 230 Z" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5" />
+    <!-- 灯头发光口 (磨砂视窗) -->
+    <line x1="680" y1="290" x2="710" y2="240" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" />
+    <text x="660" y="200" font-size="13" fill="#fef08a" font-weight="600">灯头腔体 (110mm)</text>
+
+    <!-- 关节圆点与标注 -->
+    <!-- J1: Base Yaw -->
+    <circle cx="220" cy="580" r="18" fill="#0f172a" stroke="#10b981" stroke-width="4" />
+    <text x="220" y="586" font-size="14" font-weight="700" fill="#10b981" text-anchor="middle">1</text>
+    <path d="M 170 635 A 60 16 0 0 0 270 635" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4,2" />
+    <text x="220" y="655" font-size="12" fill="#34d399" text-anchor="middle">水平环顾偏航 ±90° (无硬件限位)</text>
+
+    <!-- J2: Shoulder Pitch -->
+    <circle cx="220" cy="480" r="18" fill="#0f172a" stroke="#ef4444" stroke-width="4" />
+    <text x="220" y="486" font-size="14" font-weight="700" fill="#ef4444" text-anchor="middle">2</text>
+    <path d="M 185 455 A 40 40 0 0 1 250 450" fill="none" stroke="#ef4444" stroke-width="2.5" />
+    <text x="140" y="490" font-size="12" fill="#f87171">肩俯仰 (最大负载)</text>
+
+    <!-- J3: Elbow Pitch -->
+    <circle cx="380" cy="300" r="18" fill="#0f172a" stroke="#f59e0b" stroke-width="4" />
+    <text x="380" y="306" font-size="14" font-weight="700" fill="#f59e0b" text-anchor="middle">3</text>
+    <text x="350" y="260" font-size="12" fill="#fbbf24">肘俯仰 (高度解算)</text>
+
+    <!-- J4: Wrist Pitch -->
+    <circle cx="570" cy="280" r="18" fill="#0f172a" stroke="#38bdf8" stroke-width="4" />
+    <text x="570" y="286" font-size="14" font-weight="700" fill="#38bdf8" text-anchor="middle">4</text>
+    <text x="560" y="325" font-size="12" fill="#38bdf8">腕俯仰 (点头/抬眼)</text>
+
+    <!-- J5: Head Roll -->
+    <circle cx="640" cy="220" r="18" fill="#0f172a" stroke="#a855f7" stroke-width="4" />
+    <text x="640" y="226" font-size="14" font-weight="700" fill="#a855f7" text-anchor="middle">5</text>
+    <text x="670" y="160" font-size="12" fill="#c084fc">头横滚 (歪头表情)</text>
+  </g>
+
+  <!-- 右侧：5 轴详细力学与行为定义卡片 -->
+  <g transform="translate(850, 150)">
+    <rect width="690" height="680" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <text x="30" y="40" font-size="16" font-weight="700" fill="#38bdf8">5 自由度工程参数与功能分配表</text>
+
+    <g transform="translate(25, 65)">
+      <!-- J1 卡片 -->
+      <rect width="640" height="100" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2" />
+      <text x="20" y="28" font-size="15" font-weight="700" fill="#34d399">轴 1：底座偏航舵机 (Base Yaw · ID 1)</text>
+      <text x="20" y="52" font-size="13" fill="#cbd5e1">【功能】水平 180°+ 视线扫描、左右环顾、桌面目标追踪。</text>
+      <text x="20" y="74" font-size="12" fill="#94a3b8">【受力与风险】承受整臂回转惯量；无机械硬限位，需依靠软件设限及转塔 100mm 线圈缓冲。</text>
+
+      <!-- J2 卡片 -->
+      <rect y="115" width="640" height="100" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2" />
+      <text x="20" y="143" font-size="15" font-weight="700" fill="#f87171">轴 2：肩部俯仰舵机 (Shoulder Pitch · ID 2)</text>
+      <text x="20" y="167" font-size="13" fill="#cbd5e1">【功能】控制台灯躯干整体前倾、后仰，做出沉思或惊恐后缩动作。</text>
+      <text x="20" y="189" font-size="12" fill="#fca5a5">【受力与风险】整机最大力矩受力点（全悬臂重力弯矩），3D 打印件需设置 4 层壁厚及 35% 填充。</text>
+
+      <!-- J3 卡片 -->
+      <rect y="230" width="640" height="100" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2" />
+      <text x="20" y="258" font-size="15" font-weight="700" fill="#fbbf24">轴 3：肘部俯仰舵机 (Elbow Pitch · ID 3)</text>
+      <text x="20" y="282" font-size="13" fill="#cbd5e1">【功能】与肩部形成双平行俯仰联动，实现灯头在空间上的纯垂直升降与水平探出。</text>
+      <text x="20" y="304" font-size="12" fill="#94a3b8">【受力与风险】双向受力枢纽，大臂内部预留平滑贯通线槽，保证菊花链线缆无弯折干涉。</text>
+
+      <!-- J4 卡片 -->
+      <rect y="345" width="640" height="100" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="20" y="373" font-size="15" font-weight="700" fill="#38bdf8">轴 4：腕部俯仰舵机 (Wrist Pitch · ID 4)</text>
+      <text x="20" y="397" font-size="13" fill="#cbd5e1">【功能】独立微调灯头仰视与俯视，实现拟人化的“点头确认”与“伏案看书”。</text>
+      <text x="20" y="419" font-size="12" fill="#94a3b8">【受力与风险】承载灯头腔体（灯罩、主控板、降压板、灯带），力臂短但运动频率最高。</text>
+
+      <!-- J5 卡片 -->
+      <rect y="460" width="640" height="110" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2" />
+      <text x="20" y="488" font-size="15" font-weight="700" fill="#c084fc">轴 5：头部横滚舵机 (Head Roll · ID 5)</text>
+      <text x="20" y="512" font-size="13" fill="#cbd5e1">【功能】绕灯头中心轴横滚旋转，实现皮克斯经典的“歪头疑惑/好奇卖萌”关键微表情。</text>
+      <text x="20" y="534" font-size="12" fill="#d8b4fe">【受力与风险】无机械限位（靠线圈和固件设限），外侧走线需保留柔性 U 型回环吸收扭转。</text>
+    </g>
+  </g>
+
+  <text x="80" y="900" font-size="14" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · 微型执行器与精密传动仿真验证平台</text>
+  <text x="1520" y="900" font-size="14" fill="#4b5563" text-anchor="end">参考开源项目 norma-core/hardware/lamp · ansv.net</text>
+</svg>

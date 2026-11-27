@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="1600" height="840" fill="#0b0f19"/>
+  <text x="800" y="55" font-size="30" font-weight="900" fill="#f8fafc" text-anchor="middle">12V PD Trigger Cascade, Dual-Stage Filtering &amp; 3.3V/5V Protection Topology</text>
+  <text x="800" y="92" font-size="19" fill="#94a3b8" text-anchor="middle">Isolating 12V high-current surges from 5V logic: 65W GaN PD → 12V Trunk → Fixed 5V Buck → Anti-Brownout Cap</text>
+
+  <!-- 65W GaN PD -->
+  <g transform="translate(60, 150)">
+    <rect width="230" height="170" rx="16" fill="#131c2e" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="115" y="46" font-size="21" font-weight="800" fill="#38bdf8" text-anchor="middle">65W GaN PD</text>
+    <text x="115" y="84" font-size="17" fill="#cbd5e1" text-anchor="middle">12V / 3A PDO Support</text>
+    <text x="115" y="120" font-size="16" fill="#94a3b8" text-anchor="middle">No 18W/20W chargers</text>
+    <text x="115" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">≥3A C-to-C cable</text>
+  </g>
+
+  <line x1="290" y1="235" x2="360" y2="235" stroke="#38bdf8" stroke-width="4"/>
+
+  <!-- PDC004 -->
+  <g transform="translate(360, 150)">
+    <rect width="260" height="170" rx="16" fill="#131c2e" stroke="#10b981" stroke-width="2.5"/>
+    <text x="130" y="46" font-size="21" font-weight="800" fill="#34d399" text-anchor="middle">PDC004-PD-12V</text>
+    <text x="130" y="84" font-size="17" fill="#cbd5e1" text-anchor="middle">Fixed 12V Base Trigger</text>
+    <text x="130" y="120" font-size="16" fill="#6ee7b7" text-anchor="middle">Avoid DIP-switch 20V risk</text>
+    <text x="130" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">Single 12V line up arm</text>
+  </g>
+
+  <!-- 12V Bus through arm -->
+  <line x1="620" y1="235" x2="1520" y2="235" stroke="#f59e0b" stroke-width="5"/>
+  <text x="1070" y="216" font-size="18" font-weight="800" fill="#fbbf24" text-anchor="middle">12V Power Trunk Up Arm (Static ~1.0A · Multi-Axis 2.0–3.5A · Single-Servo Stall 2.7A)</text>
+
+  <!-- J1 -> J5 Chain -->
+  <g transform="translate(670, 275)">
+    <rect width="500" height="135" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <line x1="250" y1="-40" x2="250" y2="0" stroke="#f59e0b" stroke-width="3"/>
+    <text x="250" y="40" font-size="21" font-weight="800" fill="#fbbf24" text-anchor="middle">J1 → J2 → J3 → J4 → J5 Servo Daisy-Chain</text>
+    <text x="250" y="76" font-size="17" fill="#e2e8f0" text-anchor="middle">5264-3P extension cables in series (14V max)</text>
+    <text x="250" y="108" font-size="16" fill="#fda4af" text-anchor="middle">Note: ~20–30mΩ per connector; use adequate wire gauge</text>
+  </g>
+
+  <!-- Branch down at Lamp Head to MP1584EN -->
+  <line x1="1320" y1="235" x2="1320" y2="470" stroke="#f59e0b" stroke-width="4"/>
+
+  <g transform="translate(1150, 470)">
+    <rect width="340" height="170" rx="16" fill="#131c2e" stroke="#10b981" stroke-width="2.5"/>
+    <text x="170" y="46" font-size="21" font-weight="800" fill="#34d399" text-anchor="middle">MP1584EN Fixed 5V</text>
+    <text x="170" y="84" font-size="17" fill="#cbd5e1" text-anchor="middle">12V → 5.00V (±0.1V) 3A</text>
+    <text x="170" y="118" font-size="16" fill="#6ee7b7" text-anchor="middle">SMD divider locked against vibration</text>
+    <text x="170" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">Isolates servo current spikes</text>
+  </g>
+
+  <!-- 5V rail to ESP32-CAM and WS2812B -->
+  <line x1="1150" y1="555" x2="760" y2="555" stroke="#34d399" stroke-width="4"/>
+  <text x="955" y="538" font-size="18" font-weight="800" fill="#34d399" text-anchor="middle">5.0V Logic &amp; LED Branch</text>
+
+  <!-- Brownout Capacitor -->
+  <g transform="translate(830, 590)">
+    <rect width="260" height="110" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="130" y="38" font-size="18" font-weight="800" fill="#38bdf8" text-anchor="middle">Anti-Brownout Cap</text>
+    <text x="130" y="68" font-size="17" fill="#e2e8f0" text-anchor="middle">100µF–470µF (≥10V)</text>
+    <text x="130" y="94" font-size="16" fill="#94a3b8" text-anchor="middle">Solder close to 5V/GND</text>
+  </g>
+  <line x1="960" y1="555" x2="960" y2="590" stroke="#38bdf8" stroke-width="3"/>
+
+  <!-- ESP32-CAM -->
+  <g transform="translate(460, 470)">
+    <rect width="300" height="170" rx="16" fill="#131c2e" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="150" y="44" font-size="21" font-weight="800" fill="#38bdf8" text-anchor="middle">ESP32-CAM (5V Pin)</text>
+    <text x="150" y="82" font-size="17" fill="#cbd5e1" text-anchor="middle">WiFi TX peaks 300–500mA</text>
+    <text x="150" y="116" font-size="17" fill="#fda4af" text-anchor="middle">NEVER wire to 3V3 (burns!)</text>
+    <text x="150" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">GPIO13 (3.3V) → 330Ω</text>
+  </g>
+
+  <!-- 330 Ohm Resistor to WS2812B -->
+  <line x1="460" y1="555" x2="350" y2="555" stroke="#c084fc" stroke-width="4"/>
+  <rect x="372" y="538" width="66" height="34" rx="6" fill="#1e293b" stroke="#c084fc" stroke-width="2"/>
+  <text x="405" y="561" font-size="16" font-weight="800" fill="#e9d5ff" text-anchor="middle">330Ω</text>
+
+  <g transform="translate(60, 470)">
+    <rect width="290" height="170" rx="16" fill="#131c2e" stroke="#c084fc" stroke-width="2.5"/>
+    <text x="145" y="44" font-size="21" font-weight="800" fill="#c084fc" text-anchor="middle">WS2812B (47 LEDs)</text>
+    <text x="145" y="82" font-size="17" fill="#cbd5e1" text-anchor="middle">Full-white 2.82A (cap 60%)</text>
+    <text x="145" y="116" font-size="16" fill="#e9d5ff" text-anchor="middle">330Ω damping + opt. 1N4148</text>
+    <text x="145" y="148" font-size="16" fill="#94a3b8" text-anchor="middle">Fixes 3.3V→5V first-LED glitch</text>
+  </g>
+
+  <!-- Bottom Notice Bar -->
+  <rect x="60" y="730" width="1430" height="72" rx="12" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="775" y="773" font-size="18" font-weight="700" fill="#cbd5e1" text-anchor="middle">Core Rule: Keep 12V high-current loops in the base-to-arm trunk; place 5V buck at the head to isolate noise from logic.</text>
+</svg>

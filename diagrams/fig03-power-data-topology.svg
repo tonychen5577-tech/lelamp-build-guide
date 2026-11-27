@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 950" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#10b981" />
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#f59e0b" />
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1600" height="950" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1596" height="946" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <!-- 顶部标题 -->
+  <text x="80" y="70" font-size="28" font-weight="700" fill="#f3f4f6" letter-spacing="1">5-DOF 机器人台灯：电气与通信拓扑架构 (norma-core 规范)</text>
+  <text x="80" y="105" font-size="16" fill="#9ca3af">单向 12V 动力贯穿 + 灯头降压稳压 + 单线半双工总线控制闭环</text>
+
+  <!-- 顶部图例 -->
+  <g transform="translate(1000, 55)">
+    <line x1="0" y1="12" x2="35" y2="12" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)" />
+    <text x="45" y="17" font-size="14" fill="#d1d5db">12V 动力电 (菊花链)</text>
+    
+    <line x1="200" y1="12" x2="235" y2="12" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrowBlue)" />
+    <text x="245" y="17" font-size="14" fill="#d1d5db">半双工串口指令 (TTL)</text>
+
+    <line x1="400" y1="12" x2="435" y2="12" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)" />
+    <text x="445" y="17" font-size="14" fill="#d1d5db">5V 稳压 / 交互信号</text>
+  </g>
+
+  <!-- ==================== 区域 1：台灯底座 ==================== -->
+  <g transform="translate(60, 150)">
+    <rect width="360" height="680" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <rect x="0" y="0" width="360" height="42" rx="10" fill="#1a202c" />
+    <rect x="0" y="32" width="360" height="10" fill="#1a202c" />
+    <text x="20" y="28" font-size="16" font-weight="700" fill="#38bdf8">区域 1：底座舱 (Base &amp; Power In)</text>
+
+    <!-- 外部输入 -->
+    <rect x="25" y="70" width="310" height="100" rx="8" fill="#111827" stroke="#374151" stroke-width="1" />
+    <text x="45" y="102" font-size="16" font-weight="600" fill="#f9fafb">外部输入：65W+ GaN 充电头</text>
+    <text x="45" y="130" font-size="13" fill="#9ca3af">双头 Type-C 数据线 (支持 12V 档位)</text>
+    <text x="45" y="150" font-size="12" fill="#6b7280">或 12V/3A 5.5×2.1mm 直流电源</text>
+
+    <!-- PDC004 诱骗板 -->
+    <rect x="25" y="240" width="310" height="110" rx="8" fill="#064e3b" fill-opacity="0.25" stroke="#059669" stroke-width="1.5" />
+    <text x="45" y="272" font-size="16" font-weight="600" fill="#34d399">PDC004-PD-12V 诱骗板</text>
+    <text x="45" y="300" font-size="13" fill="#d1fae5">固定诱骗输出 12.0V DC</text>
+    <text x="45" y="325" font-size="12" fill="#9ca3af">焊接单端剪断的 15cm 飞特舵机线 (红/黑)</text>
+
+    <!-- S1 舵机 -->
+    <rect x="25" y="420" width="310" height="120" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="45" y="452" font-size="16" font-weight="600" fill="#60a5fa">S1: 底座偏航 (Yaw) · ID 1</text>
+    <text x="45" y="480" font-size="13" fill="#cbd5e1">Feetech STS3215 (12V 30kg.cm)</text>
+    <text x="45" y="505" font-size="12" fill="#93c5fd">接口 A: 接入 PDC004 的 12V/GND (空出 DATA)</text>
+    <text x="45" y="525" font-size="12" fill="#9ca3af">接口 B: 引出向上级联至 S2</text>
+
+    <!-- 配重说明 -->
+    <rect x="25" y="570" width="310" height="80" rx="8" fill="#111827" stroke="#4b5563" stroke-dasharray="4,4" />
+    <text x="45" y="602" font-size="14" font-weight="600" fill="#9ca3af">底座配重托架 (Ballast)</text>
+    <text x="45" y="628" font-size="13" fill="#6b7280">3组 M16×70 螺栓 + 6颗螺母 (~585g)</text>
+
+    <!-- 底座内部连线 -->
+    <path d="M 180 170 L 180 240" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+    <path d="M 180 350 L 180 420" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+    <text x="190" y="390" font-size="12" fill="#10b981">12V 动力电</text>
+  </g>
+
+  <!-- ==================== 区域 2：机械臂与连杆 ==================== -->
+  <g transform="translate(470, 150)">
+    <rect width="480" height="680" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <rect x="0" y="0" width="480" height="42" rx="10" fill="#1a202c" />
+    <rect x="0" y="32" width="480" height="10" fill="#1a202c" />
+    <text x="20" y="28" font-size="16" font-weight="700" fill="#38bdf8">区域 2：双连杆机械臂 (Daisy-Chain Servos)</text>
+
+    <!-- S2 -->
+    <rect x="40" y="70" width="400" height="95" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="60" y="100" font-size="16" font-weight="600" fill="#60a5fa">S2: 肩部俯仰 (Shoulder Pitch) · ID 2</text>
+    <text x="60" y="125" font-size="13" fill="#cbd5e1">STS3215 | 承载全臂主要重力力矩</text>
+    <text x="60" y="148" font-size="12" fill="#f59e0b">注：S1至S2转塔间预留 100mm 旋转伸缩圈</text>
+
+    <!-- S3 -->
+    <rect x="40" y="210" width="400" height="95" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="60" y="240" font-size="16" font-weight="600" fill="#60a5fa">S3: 肘部俯仰 (Elbow Pitch) · ID 3</text>
+    <text x="60" y="265" font-size="13" fill="#cbd5e1">STS3215 | 大臂内部贯穿线槽 (Link 130mm)</text>
+    <text x="60" y="288" font-size="12" fill="#9ca3af">双口串行手拉手传输：12V + GND + Data</text>
+
+    <!-- S4 -->
+    <rect x="40" y="350" width="400" height="95" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="60" y="380" font-size="16" font-weight="600" fill="#60a5fa">S4: 腕部俯仰 (Wrist Pitch) · ID 4</text>
+    <text x="60" y="405" font-size="13" fill="#cbd5e1">STS3215 | 前臂贯穿线槽 (Link 130mm)</text>
+    <text x="60" y="428" font-size="12" fill="#9ca3af">控制灯头俯仰看视</text>
+
+    <!-- S5 -->
+    <rect x="40" y="490" width="400" height="95" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="60" y="520" font-size="16" font-weight="600" fill="#60a5fa">S5: 头部横滚 (Head Roll) · ID 5</text>
+    <text x="60" y="545" font-size="13" fill="#cbd5e1">STS3215 | 位于灯头后颈座，控制歪头动作</text>
+    <text x="60" y="568" font-size="12" fill="#f59e0b">注：S4至S5外侧走线，需留 U 型柔性环 (无机械限位)</text>
+
+    <!-- 级联连接线 -->
+    <path d="M 240 165 L 240 210" fill="none" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)" />
+    <path d="M 246 165 L 246 210" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3" />
+
+    <path d="M 240 305 L 240 350" fill="none" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)" />
+    <path d="M 246 305 L 246 350" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3" />
+
+    <path d="M 240 445 L 240 490" fill="none" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)" />
+    <path d="M 246 445 L 246 490" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3" />
+
+    <rect x="40" y="615" width="400" height="45" rx="6" fill="#111827" />
+    <text x="60" y="643" font-size="13" fill="#10b981">● 12V 动力线</text>
+    <text x="180" y="643" font-size="13" fill="#38bdf8">-- 总线控制信号 (单线半双工 1Mbps)</text>
+  </g>
+
+  <!-- 底座到 S2 跨越走线 -->
+  <path d="M 335 480 C 400 480, 400 115, 470 115" fill="none" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)" />
+  <text x="375" y="270" font-size="12" fill="#10b981" transform="rotate(-65 375 270)">100mm 旋转环</text>
+
+  <!-- ==================== 区域 3：灯头电气中枢 ==================== -->
+  <g transform="translate(1000, 150)">
+    <rect width="540" height="680" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <rect x="0" y="0" width="540" height="42" rx="10" fill="#1a202c" />
+    <rect x="0" y="32" width="540" height="10" fill="#1a202c" />
+    <text x="20" y="28" font-size="16" font-weight="700" fill="#38bdf8">区域 3：灯头腔体 (Head Electronics &amp; Optics)</text>
+
+    <!-- 微雪转接板 -->
+    <rect x="30" y="65" width="480" height="110" rx="8" fill="#1e293b" stroke="#0ea5e9" stroke-width="1.5" />
+    <text x="50" y="95" font-size="16" font-weight="600" fill="#38bdf8">微雪 Bus Servo Adapter (A) 总线转接板</text>
+    <text x="50" y="122" font-size="13" fill="#cbd5e1">S5 引出 3Pin 插入总线插座；螺丝端子引出 12V DC</text>
+    <text x="50" y="148" font-size="12" fill="#94a3b8">跳线帽配置为 A 档 | UART 排针直连 ESP32-CAM (TX/RX/GND)</text>
+
+    <!-- MP1584EN -->
+    <rect x="30" y="220" width="225" height="120" rx="8" fill="#064e3b" fill-opacity="0.25" stroke="#10b981" stroke-width="1.5" />
+    <text x="45" y="250" font-size="15" font-weight="600" fill="#34d399">MP1584EN 降压板</text>
+    <text x="45" y="275" font-size="12" fill="#d1fae5">输入: 12V DC (来自微雪板)</text>
+    <text x="45" y="298" font-size="12" fill="#34d399">输出: 必须精调固定 5.0V</text>
+    <text x="45" y="320" font-size="11" fill="#9ca3af">单路供给主控及全白灯珠峰值</text>
+
+    <!-- ESP32-CAM -->
+    <rect x="285" y="220" width="225" height="120" rx="8" fill="#78350f" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="300" y="250" font-size="15" font-weight="600" fill="#fbbf24">ESP32-CAM 主控</text>
+    <text x="300" y="275" font-size="12" fill="#fef3c7">WiFi WebServer / REST / WS</text>
+    <text x="300" y="298" font-size="12" fill="#fbbf24">GPIO14 (TX), GPIO15 (RX)</text>
+    <text x="300" y="320" font-size="12" fill="#fef3c7">GPIO13 控制 WS2812B</text>
+
+    <!-- 交互与光学 -->
+    <rect x="30" y="410" width="480" height="240" rx="8" fill="#111827" stroke="#4b5563" stroke-width="1" />
+    <text x="50" y="440" font-size="16" font-weight="600" fill="#f3f4f6">光学与交互出光单元</text>
+    
+    <!-- 330Ω -->
+    <rect x="50" y="465" width="200" height="45" rx="6" fill="#1f2937" stroke="#d97706" />
+    <text x="65" y="493" font-size="13" fill="#fcd34d">330 Ω 阻尼电阻 (串入DIN)</text>
+
+    <!-- WS2812B -->
+    <rect x="50" y="530" width="440" height="50" rx="6" fill="#1e1b4b" stroke="#818cf8" />
+    <text x="65" y="560" font-size="14" font-weight="600" fill="#c7d2fe">WS2812B 幻彩灯带 (144珠/m · 约47颗)</text>
+
+    <!-- 散光透镜 -->
+    <rect x="50" y="595" width="440" height="40" rx="6" fill="#1f2937" stroke="#6b7280" />
+    <text x="65" y="620" font-size="13" fill="#e5e7eb">110mm 磨砂亚克力视窗 (白色内胆漫反射透光)</text>
+
+    <!-- 灯头内走线 -->
+    <!-- 12V 从微雪到 MP1584 -->
+    <path d="M 142 175 L 142 220" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+    <!-- 串口微雪与 ESP32 -->
+    <path d="M 400 175 L 400 220" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4,3" marker-end="url(#arrowBlue)" />
+    
+    <!-- 5V 到 ESP32 与灯带 -->
+    <path d="M 142 340 L 142 380 L 330 380 L 330 340" fill="none" stroke="#f59e0b" stroke-width="3" />
+    <path d="M 142 380 L 142 530" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)" />
+    <text x="150" y="400" font-size="12" fill="#f59e0b">5.0V 稳压</text>
+
+    <!-- GPIO13 -> 330Ω -> WS2812B -->
+    <path d="M 420 340 L 420 488 L 250 488" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+    <path d="M 150 510 L 150 530" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+  </g>
+
+  <!-- S5 到微雪转接板的物理接线跨越 -->
+  <path d="M 840 535 C 920 535, 920 120, 1000 120" fill="none" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)" />
+  <path d="M 840 540 C 920 540, 920 125, 1000 125" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3" />
+
+  <!-- 底部品牌与版权信息 -->
+  <text x="80" y="900" font-size="14" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · 微型执行器与精密传动仿真验证平台</text>
+  <text x="1520" y="900" font-size="14" fill="#4b5563" text-anchor="end">基于 norma-core/hardware/lamp 开源架构 · ansv.net</text>
+</svg>

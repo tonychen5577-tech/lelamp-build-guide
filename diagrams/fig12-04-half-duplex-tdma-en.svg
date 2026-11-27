@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="1600" height="880" fill="#0b0f19"/>
+  <text x="800" y="55" font-size="30" font-weight="900" fill="#f8fafc" text-anchor="middle">Single-Wire Half-Duplex UART (TDMA) &amp; 5-DOF Daisy-Chain Topology</text>
+  <text x="800" y="92" font-size="20" fill="#94a3b8" text-anchor="middle">Combines full-duplex TX/RX onto one Data line via ID addressing &amp; direction switching to prevent collisions</text>
+
+  <!-- ESP32-CAM -->
+  <g transform="translate(70, 150)">
+    <rect width="270" height="220" rx="16" fill="#131c2e" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="135" y="42" font-size="22" font-weight="800" fill="#38bdf8" text-anchor="middle">ESP32-CAM Host</text>
+    <text x="135" y="74" font-size="17" fill="#94a3b8" text-anchor="middle">3.3V Full-Duplex UART</text>
+    <rect x="25" y="100" width="220" height="34" rx="6" fill="#1e293b"/>
+    <text x="135" y="123" font-size="17" fill="#e2e8f0" text-anchor="middle">TX (GPIO Command Out)</text>
+    <rect x="25" y="144" width="220" height="34" rx="6" fill="#1e293b"/>
+    <text x="135" y="167" font-size="17" fill="#e2e8f0" text-anchor="middle">RX (GPIO Telemetry In)</text>
+  </g>
+
+  <!-- TX/RX arrows -->
+  <line x1="340" y1="267" x2="430" y2="267" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="340" y1="311" x2="430" y2="311" stroke="#34d399" stroke-width="3"/>
+
+  <!-- Waveshare Adapter -->
+  <g transform="translate(430, 150)">
+    <rect width="330" height="220" rx="16" fill="#131c2e" stroke="#10b981" stroke-width="2.5"/>
+    <text x="165" y="42" font-size="22" font-weight="800" fill="#34d399" text-anchor="middle">Waveshare Adapter</text>
+    <text x="165" y="74" font-size="17" fill="#94a3b8" text-anchor="middle">Jumpers on A (UART ~ SERVO)</text>
+    <rect x="25" y="100" width="280" height="92" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="165" y="135" font-size="17" font-weight="700" fill="#6ee7b7" text-anchor="middle">Tri-State / Auto Dir. Control</text>
+    <text x="165" y="170" font-size="16" fill="#cbd5e1" text-anchor="middle">Blocks RX echo on TX · Idle = RX</text>
+  </g>
+
+  <!-- Single Data Bus Line -->
+  <line x1="760" y1="260" x2="1500" y2="260" stroke="#fbbf24" stroke-width="4"/>
+  <text x="1130" y="242" font-size="18" font-weight="800" fill="#fbbf24" text-anchor="middle">Single-Wire Half-Duplex Data Bus (1 Mbps Packets) + 12V / GND Parallel</text>
+
+  <!-- 5 Daisy-chained Servos -->
+  <g transform="translate(800, 300)">
+    <g transform="translate(0, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J5 Head</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 5</text>
+      <text x="65" y="96" font-size="16" fill="#94a3b8" text-anchor="middle">Roll</text>
+    </g>
+    <g transform="translate(145, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J4 Wrist</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 4</text>
+      <text x="65" y="96" font-size="16" fill="#94a3b8" text-anchor="middle">Pitch</text>
+    </g>
+    <g transform="translate(290, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J3 Elbow</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 3</text>
+      <text x="65" y="96" font-size="16" fill="#94a3b8" text-anchor="middle">Pitch</text>
+    </g>
+    <g transform="translate(435, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="19" font-weight="800" fill="#fbbf24" text-anchor="middle">J2 Shoulder</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 2</text>
+      <text x="65" y="96" font-size="16" fill="#94a3b8" text-anchor="middle">Pitch</text>
+    </g>
+    <g transform="translate(580, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J1 Base</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 1</text>
+      <text x="65" y="96" font-size="16" fill="#94a3b8" text-anchor="middle">Yaw</text>
+    </g>
+  </g>
+
+  <!-- TDMA Timing Sequence Bottom Box -->
+  <g transform="translate(70, 480)">
+    <rect width="1460" height="340" rx="18" fill="#111827" stroke="#334155" stroke-width="2"/>
+    <text x="40" y="48" font-size="24" font-weight="800" fill="#f8fafc">Single-Wire TDMA Anti-Collision Timing (Only One Node Drives Bus per Microsecond)</text>
+
+    <!-- Timeline bars -->
+    <rect x="40" y="95" width="380" height="75" rx="10" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="2"/>
+    <text x="230" y="128" font-size="19" font-weight="800" fill="#38bdf8" text-anchor="middle">Phase 1: Host Command Packet</text>
+    <text x="230" y="156" font-size="16" fill="#cbd5e1" text-anchor="middle">[0xFF 0xFF | ID=2 | Len | Target | CRC]</text>
+
+    <rect x="450" y="95" width="210" height="75" rx="10" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="2"/>
+    <text x="555" y="128" font-size="19" font-weight="800" fill="#fbbf24" text-anchor="middle">Phase 2: Turnaround</text>
+    <text x="555" y="156" font-size="16" fill="#fde68a" text-anchor="middle">Host Hi-Z (Bus Free)</text>
+
+    <rect x="690" y="95" width="420" height="75" rx="10" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+    <text x="900" y="128" font-size="19" font-weight="800" fill="#34d399" text-anchor="middle">Phase 3: Only ID=2 Replies</text>
+    <text x="900" y="156" font-size="16" fill="#d1fae5" text-anchor="middle">[Position | Load Current | Voltage | Temp]</text>
+
+    <rect x="1140" y="95" width="280" height="75" rx="10" fill="rgba(168, 85, 247, 0.2)" stroke="#a855f7" stroke-width="2"/>
+    <text x="1280" y="128" font-size="19" font-weight="800" fill="#c084fc" text-anchor="middle">Phase 4: Next Axis</text>
+    <text x="1280" y="156" font-size="16" fill="#e9d5ff" text-anchor="middle">SyncWrite broadcasts 5 axes</text>
+
+    <text x="40" y="230" font-size="20" font-weight="800" fill="#fda4af">Common Bus Pitfalls &amp; Anti-Collision Rules:</text>
+    <text x="40" y="268" font-size="17" fill="#cbd5e1">1. Factory servos all ship as ID=1. Wiring 5 in parallel causes all 5 to drive Data on Read—causing packet loss &amp; jitter.</text>
+    <text x="40" y="302" font-size="17" fill="#cbd5e1">2. Flash IDs 1–5 one servo at a time before assembly; use SyncWrite (0x83) for multi-axis motion to eliminate lag.</text>
+  </g>
+</svg>

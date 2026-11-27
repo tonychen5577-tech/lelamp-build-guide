@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1040" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1040" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1196" height="1036" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#f3f4f6" letter-spacing="0.5">ESP32-CAM 裸板接线图谱与五项联调排查记录</text>
+  <text x="40" y="90" font-size="18" fill="#9ca3af">避开 GND/R 脚与 IO12 启动脚 · 万用表实测 11.950 VDC / 5.0286 VDC / 327.07 Ω</text>
+
+  <!-- 左侧：ESP32-CAM 引脚接线与实测 -->
+  <g transform="translate(36, 118)">
+    <rect width="560" height="860" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#38bdf8">1. ESP32-CAM 裸板引脚接线（拔除烧录底座后）</text>
+
+    <!-- 底排与上排引脚 -->
+    <g transform="translate(18, 56)">
+      <rect width="524" height="500" rx="8" fill="#111827" stroke="#374151" />
+      <text x="16" y="32" font-size="17" font-weight="700" fill="#cbd5e1">底排电源 / 信号 / 总线（自下而上）：</text>
+
+      <rect x="16" y="48" width="492" height="44" rx="6" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" />
+      <text x="28" y="76" font-size="16" font-weight="700" fill="#34d399">5V  ◄── 白线（MP1584 OUT+ 5.0286V）</text>
+
+      <rect x="16" y="100" width="492" height="44" rx="6" fill="#1e293b" stroke="#64748b" />
+      <text x="28" y="128" font-size="16" font-weight="700" fill="#cbd5e1">GND ◄── 灰线（MP1584 OUT- 共地）</text>
+
+      <rect x="16" y="152" width="492" height="44" rx="6" fill="#450a0a" fill-opacity="0.4" stroke="#ef4444" />
+      <text x="28" y="180" font-size="16" font-weight="700" fill="#fca5a5">IO12 ── 悬空不接（ESP32 启动引导脚）</text>
+
+      <rect x="16" y="204" width="492" height="44" rx="6" fill="#1e1b4b" stroke="#818cf8" />
+      <text x="28" y="232" font-size="16" font-weight="700" fill="#c7d2fe">IO13 ──▶ 蓝线（327.07Ω ▶ 灯带 DIN）</text>
+
+      <rect x="16" y="256" width="492" height="44" rx="6" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" />
+      <text x="28" y="284" font-size="16" font-weight="700" fill="#7dd3fc">IO15 ──▶ 红线（微雪板 RXD）</text>
+
+      <rect x="16" y="308" width="492" height="58" rx="6" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" />
+      <text x="28" y="332" font-size="16" font-weight="700" fill="#7dd3fc">IO14 ──▶ 橙线（微雪板 TXD）</text>
+      <text x="28" y="356" font-size="15" fill="#f87171">注意：勿误插到旁边的 IO4（闪光灯引脚）</text>
+
+      <rect x="16" y="374" width="492" height="62" rx="6" fill="#1e293b" stroke="#10b981" />
+      <text x="28" y="399" font-size="16" font-weight="700" fill="#34d399">上排中段 GND ──▶ 棕线（微雪板 GND）</text>
+      <text x="28" y="424" font-size="15" fill="#f87171">选 IO0 与 VCC 之间的 GND，避开边角 GND/R</text>
+
+      <rect x="16" y="444" width="492" height="44" rx="6" fill="#1f2937" stroke="#f59e0b" />
+      <text x="28" y="472" font-size="16" font-weight="700" fill="#fbbf24">微雪板跳线：双黄色跳线帽均插在 A 档 (UART)</text>
+    </g>
+
+    <!-- 实测数据卡片 -->
+    <g transform="translate(18, 574)">
+      <rect width="524" height="268" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2" />
+      <text x="16" y="34" font-size="19" font-weight="700" fill="#34d399">2. 万用表实测与网页联调数据</text>
+      <text x="16" y="72" font-size="16" fill="#e5e7eb">• 微雪绿色端子输入：11.950 VDC</text>
+      <text x="16" y="106" font-size="16" fill="#e5e7eb">• MP1584EN 空载输出：5.0286 VDC（偏差 0.57%）</text>
+      <text x="16" y="140" font-size="16" fill="#e5e7eb">• 330Ω 阻尼电阻实测：327.07 Ω</text>
+      <text x="16" y="176" font-size="16" fill="#38bdf8">• 192.168.4.1 五轴在线：11.9~12.0V / 36~37℃</text>
+      <text x="16" y="210" font-size="16" fill="#9ca3af">• 静态电流 0~6mA · Point up：2045~2050 ticks</text>
+      <text x="16" y="244" font-size="15" fill="#9ca3af">  （1 步 = 0.088°，±3 ticks 属正常物理死区）</text>
+    </g>
+  </g>
+
+  <!-- 右侧：五项现场排查记录 -->
+  <g transform="translate(612, 118)">
+    <rect width="552" height="860" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#38bdf8">3. 联调实测遇到的 5 个硬件与固件问题</text>
+
+    <g transform="translate(18, 56)">
+      <rect width="516" height="144" rx="8" fill="#111827" stroke="#64748b" />
+      <text x="16" y="30" font-size="17" font-weight="700" fill="#f8fafc">问题 ①：接电脑开串口按 RST 无输出、无热点</text>
+      <text x="16" y="62" font-size="16" fill="#cbd5e1">原因：CH340 默认 DTR/RTS 拉低 IO0 锁在下载态，</text>
+      <text x="16" y="88" font-size="16" fill="#cbd5e1">      且前置 USB 口供电不足。</text>
+      <text x="16" y="122" font-size="16" fill="#34d399">处理：改用独立 5V 充电头供电，15 秒出 nc-lamp。</text>
+
+      <rect y="158" width="516" height="144" rx="8" fill="#111827" stroke="#ef4444" />
+      <text x="16" y="188" font-size="17" font-weight="700" fill="#f87171">问题 ②：通电后无 WiFi、闪光灯白灯常亮</text>
+      <text x="16" y="220" font-size="16" fill="#cbd5e1">原因：微雪 GND 棕线误插到边角 GND/R 脚，</text>
+      <text x="16" y="246" font-size="16" fill="#cbd5e1">      芯片被拉入异常复位状态。</text>
+      <text x="16" y="280" font-size="16" fill="#34d399">处理：改插 IO0 与 VCC 之间的真 GND 引脚。</text>
+
+      <rect y="316" width="516" height="144" rx="8" fill="#111827" stroke="#f59e0b" />
+      <text x="16" y="346" font-size="17" font-weight="700" fill="#fbbf24">问题 ③：灯带亮了，但 /api/diag 全报 0 bytes</text>
+      <text x="16" y="378" font-size="16" fill="#cbd5e1">原因：ESP32-CAM 丝印紧凑，橙线把 IO14 错插</text>
+      <text x="16" y="404" font-size="16" fill="#cbd5e1">      到了旁边的 IO4（闪光灯脚）。</text>
+      <text x="16" y="438" font-size="16" fill="#34d399">处理：橙线挪回 IO14，重启后 5 颗舵机全部在线。</text>
+
+      <rect y="474" width="516" height="144" rx="8" fill="#111827" stroke="#38bdf8" />
+      <text x="16" y="504" font-size="17" font-weight="700" fill="#38bdf8">问题 ④：五轴在线，但拖动滑块与 Point up 无反应</text>
+      <text x="16" y="536" font-size="16" fill="#cbd5e1">原因：固件开机默认处于灰色 Torque off 卸力状态，</text>
+      <text x="16" y="562" font-size="16" fill="#cbd5e1">      防止未扶稳时误动作。</text>
+      <text x="16" y="596" font-size="16" fill="#34d399">处理：点亮黄色 Torque on 后即可控制；拔线前切回。</text>
+
+      <rect y="632" width="516" height="152" rx="8" fill="#111827" stroke="#a855f7" />
+      <text x="16" y="662" font-size="17" font-weight="700" fill="#c084fc">问题 ⑤：WS2812B 测试阶段不要提前剪断</text>
+      <text x="16" y="694" font-size="16" fill="#cbd5e1">原因：不同批次 144 珠/m 灯带间距略有公差，</text>
+      <text x="16" y="720" font-size="16" fill="#cbd5e1">      绕入灯罩时实际需要 46~48 颗。</text>
+      <text x="16" y="754" font-size="16" fill="#34d399">处理：等灯罩打印出来比划贴合周长后再剪断。</text>
+    </g>
+  </g>
+
+  <text x="40" y="1012" font-size="16" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · 微型执行器与精密传动仿真验证平台</text>
+  <text x="1160" y="1012" font-size="16" fill="#4b5563" text-anchor="end">ansv.net</text>
+</svg>

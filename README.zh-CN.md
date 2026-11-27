@@ -1,0 +1,51 @@
+# LeLamp 5-DOF 具身智能机器人台灯复现指南
+
+[English](./README.md) | [完整图文专栏 (ansv.net)](https://ansv.net/knowledge-base/5dof-robotic-lamp/) | [English Manual](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/)
+
+本仓库整理了 5-DOF 桌面机器人台灯（**LeLamp**，基于上游开源项目 [`norma-core/norma-core`](https://github.com/norma-core/norma-core)）的**装机实操笔记、防坑 BOM 清单、高清 SVG 接线图谱、桌面联调排查清单**，后续将持续补充 **Voron 2.4 / OrcaSlicer 切片配置（`.3mf`）**、**Web 控制界面优化**以及 **OpenCV 视觉追踪扩展**。
+
+---
+
+## 仓库目录
+
+```text
+lelamp-build-guide/
+├── README.md                      # 英文主页
+├── README.zh-CN.md                # 中文主页
+├── bom/bom-checklist.md           # 实付 BOM 清单、采购规格与避坑红线
+├── diagrams/                      # 中英文高清 SVG 架构图、拓扑图、SOP 与接线图谱
+├── docs/bench-debug-checklist.md  # 桌面联调速查表（FD 1M 波特率、ESP32 五项故障排查）
+├── slicing/                       # 3D 打印结构件排盘与 OrcaSlicer 切片配置（待补充）
+├── firmware/                      # 后续控制 UI 与固件优化（待补充）
+└── vision/                        # 后续视觉追踪与大模型交互实验（待补充）
+```
+
+---
+
+## 已上线图文教程导航（ansv.net）
+
+| 章节 | 标题 | 官网原文 |
+| :---: | :--- | :--- |
+| **1.1** | 系统架构拆解：串行总线舵机、Type-C 供电与交互架构 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/01-system-architecture/) |
+| **1.2** | 动力与控制拓扑：单线半双工总线菊花链与 PD 12V 诱骗 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/01b-power-and-control-topology/) |
+| **1.3** | 5-DOF 运动学与工作空间：关节分工、臂展与角度换算 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/01c-5dof-kinematics-and-workspace/) |
+| **2.1** | 731 元从零打造：全链路硬件选型与防坑 BOM 实录 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/) |
+| **4.2** | 上机装配必修课：FD 软件舵机 ID 烧录、2047 回中与串联实测 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04b-servo-id-calibration-and-power-on-test/) |
+| **4.3** | 打通机电经脉：ESP32-CAM 固件部署、灯带焊接与全系统联调 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04c-esp32-firmware-and-servo-driver/) |
+
+---
+
+## 核心接线与排坑图预览
+
+![5-DOF 机器人台灯系统架构](./diagrams/fig01-system-architecture.svg)
+
+![ESP32-CAM 裸板接线图谱与五项联调排查记录](./diagrams/fig43-05-esp32-wiring-and-debugging-cases.svg)
+
+---
+
+## 致谢与协议
+
+- **上游硬件与固件**：[`norma-core/norma-core`](https://github.com/norma-core/norma-core)
+- **飞特 FD 调试软件与 CH341SER 驱动**：官方 Gitee [`ftservo/fddebug`](https://gitee.com/ftservo/fddebug)
+- **作者**：陈亚明（ANSV 微型执行器与精密传动仿真验证平台 · [ansv.net](https://ansv.net/)）
+- **开源协议**：本仓库文档与图表采用 [MIT](./LICENSE) 协议开源。

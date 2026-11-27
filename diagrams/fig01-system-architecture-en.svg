@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 950" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#10b981" />
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#f59e0b" />
+    </marker>
+  </defs>
+
+  <rect width="1600" height="950" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1596" height="946" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <text x="60" y="68" font-size="28" font-weight="700" fill="#f3f4f6" letter-spacing="0.5">5-DOF Robotic Lamp: Full-Chain System Architecture</text>
+  <text x="60" y="104" font-size="18" fill="#9ca3af">Power Flow · Control &amp; Data Flow · Optical &amp; Interaction Flow</text>
+
+  <!-- Module 1: Base -->
+  <g transform="translate(60, 146)">
+    <rect width="440" height="690" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <rect x="0" y="0" width="440" height="46" rx="10" fill="#1a202c" />
+    <rect x="0" y="34" width="440" height="12" fill="#1a202c" />
+    <text x="22" y="31" font-size="19" font-weight="700" fill="#38bdf8">1. Power &amp; Actuator Input (Base)</text>
+
+    <rect x="24" y="66" width="392" height="118" rx="8" fill="#111827" stroke="#374151" />
+    <text x="42" y="100" font-size="18" font-weight="600" fill="#f9fafb">Type-C PD Fast Charger (≥60W)</text>
+    <text x="42" y="132" font-size="16" fill="#9ca3af">C-to-C cable to desktop GaN brick</text>
+    <text x="42" y="160" font-size="16" fill="#6b7280">Alt: 12V/3A 5.5×2.1mm DC adapter</text>
+
+    <rect x="24" y="222" width="392" height="122" rx="8" fill="#064e3b" fill-opacity="0.25" stroke="#059669" stroke-width="1.5" />
+    <text x="42" y="256" font-size="18" font-weight="600" fill="#34d399">PDC004 Trigger (Inside Base)</text>
+    <text x="42" y="288" font-size="16" fill="#d1fae5">Negotiates fixed 12.0V DC power</text>
+    <text x="42" y="316" font-size="16" fill="#9ca3af">15cm servo lead to S1 spare port</text>
+
+    <rect x="24" y="382" width="392" height="130" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="42" y="416" font-size="18" font-weight="600" fill="#60a5fa">S1: Base Yaw Servo (ID 1)</text>
+    <text x="42" y="448" font-size="16" fill="#cbd5e1">STS3215 (12V 30kg·cm) inverted</text>
+    <text x="42" y="476" font-size="16" fill="#9ca3af">12V in (no DATA), dual-port out</text>
+
+    <rect x="24" y="546" width="392" height="114" rx="8" fill="#111827" stroke="#4b5563" stroke-dasharray="4,4" />
+    <text x="42" y="580" font-size="17" font-weight="600" fill="#9ca3af">Base Steel Ballast (~585g)</text>
+    <text x="42" y="610" font-size="16" fill="#6b7280">3× M16×70 bolts + 6× M16 nuts</text>
+    <text x="42" y="636" font-size="16" fill="#6b7280">Prevents forward-reach tipping</text>
+
+    <path d="M 220 184 L 220 222" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+    <path d="M 220 344 L 220 382" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+  </g>
+
+  <!-- Module 2: Arm Links & Servos -->
+  <g transform="translate(540, 146)">
+    <rect width="480" height="690" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <rect x="0" y="0" width="480" height="46" rx="10" fill="#1a202c" />
+    <rect x="0" y="34" width="480" height="12" fill="#1a202c" />
+    <text x="22" y="31" font-size="19" font-weight="700" fill="#38bdf8">2. Serial Bus &amp; Links (Arm Servos)</text>
+
+    <rect x="24" y="66" width="432" height="106" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="42" y="98" font-size="18" font-weight="600" fill="#60a5fa">S2: Shoulder Pitch (ID 2)</text>
+    <text x="42" y="128" font-size="16" fill="#cbd5e1">Turret bracket | Peak cantilever load</text>
+    <text x="42" y="154" font-size="16" fill="#f59e0b">100mm slack loop below turret</text>
+
+    <rect x="24" y="202" width="432" height="106" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="42" y="234" font-size="18" font-weight="600" fill="#60a5fa">S3: Elbow Pitch (ID 3)</text>
+    <text x="42" y="264" font-size="16" fill="#cbd5e1">130mm hollow link | Reach &amp; height</text>
+    <text x="42" y="290" font-size="16" fill="#9ca3af">STS3215 daisy-chain: 12V + bus</text>
+
+    <rect x="24" y="338" width="432" height="106" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="42" y="370" font-size="18" font-weight="600" fill="#60a5fa">S4: Wrist Pitch (ID 4)</text>
+    <text x="42" y="400" font-size="16" fill="#cbd5e1">130mm forearm tip | Head tilt &amp; gaze</text>
+    <text x="42" y="426" font-size="16" fill="#9ca3af">Fine nod &amp; downward-gaze posture</text>
+
+    <rect x="24" y="474" width="432" height="106" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="42" y="506" font-size="18" font-weight="600" fill="#60a5fa">S5: Head Roll (ID 5)</text>
+    <text x="42" y="536" font-size="16" fill="#cbd5e1">Lampshade neck | Expressive head tilt</text>
+    <text x="42" y="562" font-size="16" fill="#f59e0b">External U-loop absorbs roll torsion</text>
+
+    <path d="M 240 172 L 240 202" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+    <path d="M 240 308 L 240 338" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+    <path d="M 240 444 L 240 474" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+
+    <rect x="24" y="606" width="432" height="54" rx="6" fill="#111827" />
+    <text x="42" y="639" font-size="16" fill="#cbd5e1">Bus: Feetech Half-Duplex UART (1 Mbps)</text>
+  </g>
+
+  <!-- Cross-module: S1 -> S2 -->
+  <path d="M 476 593 C 520 593, 505 265, 564 265" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+
+  <!-- Module 3: Head Intelligence -->
+  <g transform="translate(1060, 146)">
+    <rect width="480" height="690" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <rect x="0" y="0" width="480" height="46" rx="10" fill="#1a202c" />
+    <rect x="0" y="34" width="480" height="12" fill="#1a202c" />
+    <text x="22" y="31" font-size="19" font-weight="700" fill="#38bdf8">3. Head Brain &amp; Optics (Head)</text>
+
+    <rect x="24" y="66" width="432" height="112" rx="8" fill="#1e293b" stroke="#0ea5e9" stroke-width="1.5" />
+    <text x="42" y="98" font-size="18" font-weight="600" fill="#38bdf8">Waveshare Bus Servo Adapter (A)</text>
+    <text x="42" y="128" font-size="16" fill="#cbd5e1">Receives 12V power &amp; bus from S5</text>
+    <text x="42" y="156" font-size="16" fill="#94a3b8">12V out to buck; UART pins to ESP32</text>
+
+    <rect x="24" y="214" width="206" height="132" rx="8" fill="#064e3b" fill-opacity="0.25" stroke="#10b981" stroke-width="1.5" />
+    <text x="38" y="246" font-size="17" font-weight="600" fill="#34d399">MP1584EN Buck</text>
+    <text x="38" y="276" font-size="16" fill="#d1fae5">12V -&gt; Fixed 5.0V</text>
+    <text x="38" y="302" font-size="16" fill="#34d399">Powers MCU &amp; LEDs</text>
+    <text x="38" y="328" font-size="16" fill="#9ca3af">Verify 5V first!</text>
+
+    <rect x="250" y="214" width="206" height="132" rx="8" fill="#78350f" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="264" y="246" font-size="17" font-weight="600" fill="#fbbf24">ESP32-CAM MCU</text>
+    <text x="264" y="276" font-size="16" fill="#fef3c7">WiFi WebServer</text>
+    <text x="264" y="302" font-size="16" fill="#fbbf24">REST / WebSocket</text>
+    <text x="264" y="328" font-size="16" fill="#fef3c7">GPIO13 -&gt; LED Ring</text>
+
+    <rect x="24" y="382" width="432" height="122" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" />
+    <text x="42" y="416" font-size="18" font-weight="600" fill="#c7d2fe">WS2812B LED Ring (~47 LEDs)</text>
+    <text x="42" y="446" font-size="16" fill="#e0e7ff">333mm (144/m) strip, inward side-lit</text>
+    <text x="42" y="474" font-size="16" fill="#a5b4fc">330Ω on DIN; breathing &amp; chase FX</text>
+
+    <rect x="24" y="534" width="432" height="126" rx="8" fill="#111827" stroke="#6b7280" />
+    <text x="42" y="568" font-size="18" font-weight="600" fill="#e5e7eb">Diffuse Optical Window</text>
+    <text x="42" y="598" font-size="16" fill="#9ca3af">White PLA liner + Ø110mm frosted disc</text>
+    <text x="42" y="626" font-size="16" fill="#6b7280">Eliminates glare for soft uniform glow</text>
+
+    <path d="M 127 178 L 127 214" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+    <path d="M 353 178 L 353 214" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arrowBlue)" />
+    <path d="M 127 346 L 127 382" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)" />
+  </g>
+
+  <!-- Cross-module: S5 -> Waveshare -->
+  <path d="M 996 673 C 1035 673, 1025 268, 1084 268" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+
+  <text x="60" y="902" font-size="16" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · Micro-Actuator &amp; Precision Drive Platform</text>
+  <text x="1540" y="902" font-size="16" fill="#4b5563" text-anchor="end">Adapted from norma-core/hardware/lamp · ansv.net</text>
+</svg>

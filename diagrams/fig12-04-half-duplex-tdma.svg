@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="1600" height="880" fill="#0b0f19"/>
+  <text x="800" y="55" font-size="32" font-weight="900" fill="#f8fafc" text-anchor="middle">单线半双工 UART 时分复用（TDMA）与 5-DOF 菊花链拓扑</text>
+  <text x="800" y="92" font-size="20" fill="#94a3b8" text-anchor="middle">全双工 TX/RX 合一为单线半双工 Data，靠 ID 寻址与收发方向切换避免总线碰撞</text>
+
+  <!-- ESP32-CAM -->
+  <g transform="translate(70, 150)">
+    <rect width="270" height="220" rx="16" fill="#131c2e" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="135" y="42" font-size="22" font-weight="800" fill="#38bdf8" text-anchor="middle">ESP32-CAM 主控</text>
+    <text x="135" y="74" font-size="17" fill="#94a3b8" text-anchor="middle">3.3V 全双工 UART</text>
+    <rect x="25" y="100" width="220" height="34" rx="6" fill="#1e293b"/>
+    <text x="135" y="123" font-size="18" fill="#e2e8f0" text-anchor="middle">TX (GPIO 输出指令)</text>
+    <rect x="25" y="144" width="220" height="34" rx="6" fill="#1e293b"/>
+    <text x="135" y="167" font-size="18" fill="#e2e8f0" text-anchor="middle">RX (GPIO 接收回传)</text>
+  </g>
+
+  <!-- TX/RX arrows -->
+  <line x1="340" y1="267" x2="430" y2="267" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="340" y1="311" x2="430" y2="311" stroke="#34d399" stroke-width="3"/>
+
+  <!-- Waveshare Adapter -->
+  <g transform="translate(430, 150)">
+    <rect width="330" height="220" rx="16" fill="#131c2e" stroke="#10b981" stroke-width="2.5"/>
+    <text x="165" y="42" font-size="22" font-weight="800" fill="#34d399" text-anchor="middle">微雪半双工转换板</text>
+    <text x="165" y="74" font-size="17" fill="#94a3b8" text-anchor="middle">跳线置于 A 档 (UART ~ SERVO)</text>
+    <rect x="25" y="100" width="280" height="92" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="165" y="135" font-size="18" font-weight="700" fill="#6ee7b7" text-anchor="middle">三态门 / 硬件自动方向切换</text>
+    <text x="165" y="170" font-size="17" fill="#cbd5e1" text-anchor="middle">TX 发送时阻断 RX 回环 · 空闲切接收态</text>
+  </g>
+
+  <!-- Single Data Bus Line -->
+  <line x1="760" y1="260" x2="1500" y2="260" stroke="#fbbf24" stroke-width="4"/>
+  <text x="1130" y="242" font-size="19" font-weight="800" fill="#fbbf24" text-anchor="middle">单线半双工 Data 总线（1Mbps 串行指令/状态包）+ 12V / GND 并联</text>
+
+  <!-- 5 Daisy-chained Servos -->
+  <g transform="translate(800, 300)">
+    <g transform="translate(0, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J5 头部</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 5</text>
+      <text x="65" y="96" font-size="15" fill="#94a3b8" text-anchor="middle">横滚 Roll</text>
+    </g>
+    <g transform="translate(145, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J4 腕部</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 4</text>
+      <text x="65" y="96" font-size="15" fill="#94a3b8" text-anchor="middle">俯仰 Pitch</text>
+    </g>
+    <g transform="translate(290, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J3 肘部</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 3</text>
+      <text x="65" y="96" font-size="15" fill="#94a3b8" text-anchor="middle">俯仰 Pitch</text>
+    </g>
+    <g transform="translate(435, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J2 肩部</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 2</text>
+      <text x="65" y="96" font-size="15" fill="#94a3b8" text-anchor="middle">俯仰 Pitch</text>
+    </g>
+    <g transform="translate(580, 0)">
+      <line x1="65" y1="-40" x2="65" y2="0" stroke="#fbbf24" stroke-width="3"/>
+      <rect width="130" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="65" y="38" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">J1 底座</text>
+      <text x="65" y="68" font-size="18" fill="#f8fafc" text-anchor="middle">ID = 1</text>
+      <text x="65" y="96" font-size="15" fill="#94a3b8" text-anchor="middle">偏航 Yaw</text>
+    </g>
+  </g>
+
+  <!-- TDMA Timing Sequence Bottom Box -->
+  <g transform="translate(70, 480)">
+    <rect width="1460" height="340" rx="18" fill="#111827" stroke="#334155" stroke-width="2"/>
+    <text x="40" y="48" font-size="24" font-weight="800" fill="#f8fafc">单线时分复用（TDMA）防碰撞通信时序（同一微秒仅允许一方占用总线）</text>
+
+    <!-- Timeline bars -->
+    <rect x="40" y="95" width="380" height="75" rx="10" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="2"/>
+    <text x="230" y="128" font-size="20" font-weight="800" fill="#38bdf8" text-anchor="middle">Phase 1：主机发送指令包</text>
+    <text x="230" y="156" font-size="17" fill="#cbd5e1" text-anchor="middle">[0xFF 0xFF | ID=2 | 长度 | 目标位置 | 校验]</text>
+
+    <rect x="450" y="95" width="210" height="75" rx="10" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="2"/>
+    <text x="555" y="128" font-size="20" font-weight="800" fill="#fbbf24" text-anchor="middle">Phase 2：方向翻转</text>
+    <text x="555" y="156" font-size="17" fill="#fde68a" text-anchor="middle">主机释放总线（高阻态）</text>
+
+    <rect x="690" y="95" width="420" height="75" rx="10" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+    <text x="900" y="128" font-size="20" font-weight="800" fill="#34d399" text-anchor="middle">Phase 3：仅 ID=2 舵机应答状态包</text>
+    <text x="900" y="156" font-size="17" fill="#d1fae5" text-anchor="middle">[当前位置 | 实时负载电流 | 电压 | 温度]</text>
+
+    <rect x="1140" y="95" width="280" height="75" rx="10" fill="rgba(168, 85, 247, 0.2)" stroke="#a855f7" stroke-width="2"/>
+    <text x="1280" y="128" font-size="20" font-weight="800" fill="#c084fc" text-anchor="middle">Phase 4：轮询下一轴</text>
+    <text x="1280" y="156" font-size="17" fill="#e9d5ff" text-anchor="middle">SyncWrite 可一次广播 5 轴</text>
+
+    <text x="40" y="230" font-size="20" font-weight="800" fill="#fda4af">常见通信翻车与防碰撞规则：</text>
+    <text x="40" y="268" font-size="18" fill="#cbd5e1">1. 若出厂默认 5 颗舵机全为 ID=1 直接并联，Read 指令一发 5 颗同时抢占 Data 线发生电平对撞，表现为通信丢包、舵机抽搐。</text>
+    <text x="40" y="302" font-size="18" fill="#cbd5e1">2. 上机前必须“单颗直连”改写为 ID 1～5；多轴同步运动时优先使用 SyncWrite 同步写包，避免逐颗写帧带来的动作滞后。</text>
+  </g>
+</svg>

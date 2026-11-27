@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#10b981" />
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="980" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1196" height="976" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <text x="40" y="56" font-size="30" font-weight="700" fill="#f3f4f6" letter-spacing="0.5">STS3215 上机前标定 SOP：单颗改 ID 1~5 与五轴串联</text>
+  <text x="40" y="90" font-size="19" fill="#9ca3af">FE-URT2-C001 + FT SCServo Debug V1.9.8.5 · 波特率 1000000 (1M)</text>
+
+  <!-- 左侧：4步标定流程 -->
+  <g transform="translate(36, 118)">
+    <rect width="560" height="802" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <text x="22" y="40" font-size="22" font-weight="700" fill="#38bdf8">1. 标定顺序（先单颗改 ID，再串联）</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(20, 62)">
+      <rect width="520" height="156" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.5" />
+      <text x="18" y="34" font-size="20" font-weight="700" fill="#34d399">STEP 1 · 供电实测与 URT-2 接线</text>
+      <text x="18" y="70" font-size="17" fill="#d1fae5">• PDC004 焊黄(+)/绿(-)线，万用表测电压</text>
+      <text x="18" y="100" font-size="17" fill="#d1fae5">  （换 12V 档 PD 头实测 11.993 VDC）</text>
+      <text x="18" y="134" font-size="17" fill="#9ca3af">• 接 URT-2 左侧 G/V1，开关拨到 5V</text>
+    </g>
+
+    <!-- Step 2 -->
+    <g transform="translate(20, 242)">
+      <rect width="520" height="156" rx="8" fill="#111827" stroke="#0ea5e9" stroke-width="1.5" />
+      <text x="18" y="34" font-size="20" font-weight="700" fill="#38bdf8">STEP 2 · 单插 1 颗，1M 波特率改 ID</text>
+      <text x="18" y="70" font-size="17" fill="#e0f2fe">• 出厂默认 ID 1；软件波特率改 1000000</text>
+      <text x="18" y="100" font-size="17" fill="#e0f2fe">• “编程”页选中地址 5 (ID) 改 1~5 点保存</text>
+      <text x="18" y="134" font-size="17" fill="#9ca3af">• 勿改波特率及其他默认参数</text>
+    </g>
+
+    <!-- Step 3 -->
+    <g transform="translate(20, 422)">
+      <rect width="520" height="156" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.5" />
+      <text x="18" y="34" font-size="20" font-weight="700" fill="#fbbf24">STEP 3 · 2047 回中与贴标签</text>
+      <text x="18" y="70" font-size="17" fill="#fef3c7">• “调试”页目标填 2047/2048 点设置回中</text>
+      <text x="18" y="100" font-size="17" fill="#fef3c7">• 勿点“中位校准”，勿提前锁金属舵盘</text>
+      <text x="18" y="134" font-size="17" fill="#9ca3af">• 断电拔线后在舵机底部贴 ID 1~5 标签</text>
+    </g>
+
+    <!-- Step 4 -->
+    <g transform="translate(20, 602)">
+      <rect width="520" height="176" rx="8" fill="#111827" stroke="#a855f7" stroke-width="1.5" />
+      <text x="18" y="34" font-size="20" font-weight="700" fill="#c084fc">STEP 4 · 核对线序与五轴串联测试</text>
+      <text x="18" y="70" font-size="17" fill="#f3e8ff">• 舵机双口并联；26cm 线核对防呆方向</text>
+      <text x="18" y="100" font-size="17" fill="#f3e8ff">• 1→2→3→4→5 串联后点一次“搜索”</text>
+      <text x="18" y="130" font-size="17" fill="#9ca3af">• 5 颗全部在线且 12.0V 即通过</text>
+      <text x="18" y="160" font-size="17" font-weight="700" fill="#34d399">实测：12.0 V / 31℃ / 位置 2049 / 通信正常</text>
+    </g>
+
+    <!-- 箭头连接 -->
+    <path d="M 280 218 L 280 240" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+    <path d="M 280 398 L 280 420" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)" />
+    <path d="M 280 578 L 280 600" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)" />
+  </g>
+
+  <!-- 右侧：5轴标签与排查要点 -->
+  <g transform="translate(616, 118)">
+    <rect width="548" height="802" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <text x="22" y="40" font-size="22" font-weight="700" fill="#38bdf8">2. 五轴 ID 分配与常见问题排查</text>
+
+    <!-- 5个舵机编号卡片 -->
+    <g transform="translate(20, 62)" font-size="18">
+      <rect width="508" height="66" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
+      <text x="16" y="40" font-weight="700" fill="#34d399">ID 1 · Base</text>
+      <text x="172" y="40" fill="#e5e7eb">底座偏航 (Yaw) · 底座顶盖下方</text>
+
+      <rect y="78" width="508" height="66" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5" />
+      <text x="16" y="118" font-weight="700" fill="#f87171">ID 2 · Shoulder</text>
+      <text x="172" y="118" fill="#e5e7eb">肩部俯仰 (Pitch) · 底座转塔内</text>
+
+      <rect y="156" width="508" height="66" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+      <text x="16" y="196" font-weight="700" fill="#fbbf24">ID 3 · Elbow</text>
+      <text x="172" y="196" fill="#e5e7eb">肘部俯仰 (Pitch) · 130mm 大臂顶端</text>
+
+      <rect y="234" width="508" height="66" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+      <text x="16" y="274" font-weight="700" fill="#38bdf8">ID 4 · Wrist</text>
+      <text x="172" y="274" fill="#e5e7eb">腕部俯仰 (Pitch) · 130mm 前臂顶端</text>
+
+      <rect y="312" width="508" height="66" rx="6" fill="#1e293b" stroke="#a855f7" stroke-width="1.5" />
+      <text x="16" y="352" font-weight="700" fill="#c084fc">ID 5 · Head</text>
+      <text x="172" y="352" fill="#e5e7eb">头部横滚 (Roll) · 灯头后颈座</text>
+    </g>
+
+    <!-- 常见问题总结框 -->
+    <g transform="translate(20, 464)">
+      <rect width="508" height="314" rx="8" fill="#111827" stroke="#ef4444" stroke-width="1.5" />
+      <text x="18" y="36" font-size="20" font-weight="700" fill="#f87171">4 个常见硬件与通信问题：</text>
+      <text x="18" y="78" font-size="17" fill="#cbd5e1">1. PD 掉档：普通头无 12V 档会降为 9V，</text>
+      <text x="18" y="104" font-size="17" fill="#cbd5e1">   需换用铭牌带 12V/3A 的适配器。</text>
+      <text x="18" y="142" font-size="17" fill="#cbd5e1">2. URT-2 接错口：STS3215 为 TTL 总线，</text>
+      <text x="18" y="168" font-size="17" fill="#cbd5e1">   须插 TTL-Bus 并接左侧 G/V1 供电。</text>
+      <text x="18" y="206" font-size="17" fill="#cbd5e1">3. 波特率超时：FD 软件默认 115200 必超时，</text>
+      <text x="18" y="232" font-size="17" fill="#cbd5e1">   必须改为 1000000 (1M)。</text>
+      <text x="18" y="268" font-size="17" fill="#cbd5e1">4. 纯充电线：无 D+/D- 芯的线电脑不识别。</text>
+      <text x="18" y="300" font-size="16" fill="#94a3b8">注：标签贴在舵机底部平面，避开侧面安装卡槽。</text>
+    </g>
+  </g>
+
+  <text x="40" y="954" font-size="16" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · 微型执行器与精密传动仿真验证平台</text>
+  <text x="1160" y="954" font-size="16" fill="#4b5563" text-anchor="end">ansv.net</text>
+</svg>

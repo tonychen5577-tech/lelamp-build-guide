@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1040" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1040" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1196" height="1036" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#f3f4f6" letter-spacing="0.5">ESP32-CAM Pinout Wiring &amp; Five Bench Debug Cases</text>
+  <text x="40" y="90" font-size="18" fill="#9ca3af">Avoid GND/R &amp; IO12 Strap Pin · Measured: 11.950 VDC / 5.0286 VDC / 327.07 Ω</text>
+
+  <!-- Left: ESP32-CAM Wiring & Measurements -->
+  <g transform="translate(36, 118)">
+    <rect width="560" height="860" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#38bdf8">1. ESP32-CAM Bare-Board Pinout (Downloader Removed)</text>
+
+    <g transform="translate(18, 56)">
+      <rect width="524" height="500" rx="8" fill="#111827" stroke="#374151" />
+      <text x="16" y="32" font-size="17" font-weight="700" fill="#cbd5e1">Bottom Header (Bottom-to-Top) &amp; Top Header:</text>
+
+      <rect x="16" y="48" width="492" height="44" rx="6" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" />
+      <text x="28" y="76" font-size="16" font-weight="700" fill="#34d399">5V  ◄── White (MP1584 OUT+ 5.0286V)</text>
+
+      <rect x="16" y="100" width="492" height="44" rx="6" fill="#1e293b" stroke="#64748b" />
+      <text x="28" y="128" font-size="16" font-weight="700" fill="#cbd5e1">GND ◄── Gray (MP1584 OUT- Common Ground)</text>
+
+      <rect x="16" y="152" width="492" height="44" rx="6" fill="#450a0a" fill-opacity="0.4" stroke="#ef4444" />
+      <text x="28" y="180" font-size="16" font-weight="700" fill="#fca5a5">IO12 ── Floating / NC (Boot Strapping Pin)</text>
+
+      <rect x="16" y="204" width="492" height="44" rx="6" fill="#1e1b4b" stroke="#818cf8" />
+      <text x="28" y="232" font-size="16" font-weight="700" fill="#c7d2fe">IO13 ──▶ Blue (327.07Ω ▶ WS2812B DIN)</text>
+
+      <rect x="16" y="256" width="492" height="44" rx="6" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" />
+      <text x="28" y="284" font-size="16" font-weight="700" fill="#7dd3fc">IO15 ──▶ Red (Waveshare Adapter RXD)</text>
+
+      <rect x="16" y="308" width="492" height="58" rx="6" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" />
+      <text x="28" y="332" font-size="16" font-weight="700" fill="#7dd3fc">IO14 ──▶ Orange (Waveshare Adapter TXD)</text>
+      <text x="28" y="356" font-size="15" fill="#f87171">Note: Do NOT misplug into adjacent IO4 (Flash LED)</text>
+
+      <rect x="16" y="374" width="492" height="62" rx="6" fill="#1e293b" stroke="#10b981" />
+      <text x="28" y="399" font-size="16" font-weight="700" fill="#34d399">Top-Row True GND ──▶ Brown (Waveshare GND)</text>
+      <text x="28" y="424" font-size="15" fill="#f87171">Use GND between IO0 &amp; VCC; avoid corner GND/R</text>
+
+      <rect x="16" y="444" width="492" height="44" rx="6" fill="#1f2937" stroke="#f59e0b" />
+      <text x="28" y="472" font-size="16" font-weight="700" fill="#fbbf24">Waveshare Jumpers: Both yellow caps on A (UART)</text>
+    </g>
+
+    <g transform="translate(18, 574)">
+      <rect width="524" height="268" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2" />
+      <text x="16" y="34" font-size="19" font-weight="700" fill="#34d399">2. Multimeter &amp; Web UI Verification</text>
+      <text x="16" y="72" font-size="16" fill="#e5e7eb">• Waveshare Green Terminal: 11.950 VDC</text>
+      <text x="16" y="106" font-size="16" fill="#e5e7eb">• MP1584EN No-Load Output: 5.0286 VDC (0.57%)</text>
+      <text x="16" y="140" font-size="16" fill="#e5e7eb">• 330Ω Damping Resistor: 327.07 Ω</text>
+      <text x="16" y="176" font-size="16" fill="#38bdf8">• 192.168.4.1 Status: 11.9–12.0V / 36–37℃</text>
+      <text x="16" y="210" font-size="16" fill="#9ca3af">• Idle Current: 0–6mA · Point up: 2045–2050 ticks</text>
+      <text x="16" y="244" font-size="15" fill="#9ca3af">  (1 step = 0.088°, ±3 ticks normal deadband)</text>
+    </g>
+  </g>
+
+  <!-- Right: 5 Bench Issues -->
+  <g transform="translate(612, 118)">
+    <rect width="552" height="860" rx="10" fill="url(#cardGrad)" stroke="#2d3748" stroke-width="1.5" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#38bdf8">3. Five Hardware &amp; Firmware Issues Solved</text>
+
+    <g transform="translate(18, 56)">
+      <rect width="516" height="144" rx="8" fill="#111827" stroke="#64748b" />
+      <text x="16" y="30" font-size="17" font-weight="700" fill="#f8fafc">Case 1: No Serial Output / AP on USB Monitor RST</text>
+      <text x="16" y="62" font-size="16" fill="#cbd5e1">Cause: CH340 DTR/RTS pulls IO0 low on open port,</text>
+      <text x="16" y="88" font-size="16" fill="#cbd5e1">       plus weak PC front USB power.</text>
+      <text x="16" y="122" font-size="16" fill="#34d399">Fix: Power via 5V wall adapter; nc-lamp appears in 15s.</text>
+
+      <rect y="158" width="516" height="144" rx="8" fill="#111827" stroke="#ef4444" />
+      <text x="16" y="188" font-size="17" font-weight="700" fill="#f87171">Case 2: No WiFi, LEDs Off, Flash LED Stuck On</text>
+      <text x="16" y="220" font-size="16" fill="#cbd5e1">Cause: Brown GND wire plugged into corner GND/R</text>
+      <text x="16" y="246" font-size="16" fill="#cbd5e1">       pin, holding chip in reset state.</text>
+      <text x="16" y="280" font-size="16" fill="#34d399">Fix: Move to true GND between IO0 and VCC.</text>
+
+      <rect y="316" width="516" height="144" rx="8" fill="#111827" stroke="#f59e0b" />
+      <text x="16" y="346" font-size="17" font-weight="700" fill="#fbbf24">Case 3: LEDs Work, /api/diag Returns 0 bytes</text>
+      <text x="16" y="378" font-size="16" fill="#cbd5e1">Cause: Tight silkscreen caused orange TXD wire to</text>
+      <text x="16" y="404" font-size="16" fill="#cbd5e1">       land on IO4 instead of IO14.</text>
+      <text x="16" y="438" font-size="16" fill="#34d399">Fix: Shift orange wire to IO14; all 5 servos online.</text>
+
+      <rect y="474" width="516" height="144" rx="8" fill="#111827" stroke="#38bdf8" />
+      <text x="16" y="504" font-size="17" font-weight="700" fill="#38bdf8">Case 4: All 5 Online, Sliders &amp; Point up Ignored</text>
+      <text x="16" y="536" font-size="16" fill="#cbd5e1">Cause: Firmware boots in Torque off safety state</text>
+      <text x="16" y="562" font-size="16" fill="#cbd5e1">       to prevent sudden arm motion on startup.</text>
+      <text x="16" y="596" font-size="16" fill="#34d399">Fix: Toggle Torque on (yellow); turn off before unplug.</text>
+
+      <rect y="632" width="516" height="152" rx="8" fill="#111827" stroke="#a855f7" />
+      <text x="16" y="662" font-size="17" font-weight="700" fill="#c084fc">Case 5: Do Not Cut WS2812B Strip Too Early</text>
+      <text x="16" y="694" font-size="16" fill="#cbd5e1">Cause: 144-LED/m pitch varies slightly by batch;</text>
+      <text x="16" y="720" font-size="16" fill="#cbd5e1">       printed shade ring may need 46–48 LEDs.</text>
+      <text x="16" y="754" font-size="16" fill="#34d399">Fix: Fit inside printed shade first, then cut.</text>
+    </g>
+  </g>
+
+  <text x="40" y="1012" font-size="16" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · Precision Actuators &amp; Transmission</text>
+  <text x="1160" y="1012" font-size="16" fill="#4b5563" text-anchor="end">ansv.net</text>
+</svg>
