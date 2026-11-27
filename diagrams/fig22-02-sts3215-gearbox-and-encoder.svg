@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1196" height="716" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <text x="40" y="54" font-size="28" font-weight="700" fill="#f3f4f6">1:345 金属齿轮箱力矩裕量与 12 位磁编码器闭环对比</text>
+  <text x="40" y="86" font-size="18" fill="#9ca3af">悬臂全展工况（L ≈ 350 mm，灯头 ~280～350 g）下的机械强度与精度验证</text>
+
+  <!-- 左侧：1:345 齿比与力矩裕量 -->
+  <g transform="translate(36, 114)">
+    <rect width="552" height="550" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="2" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#38bdf8">1. 为什么选 1:345 大减速比？</text>
+
+    <g transform="translate(20, 60)">
+      <rect width="512" height="220" rx="8" fill="#111827" stroke="#334155" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#fbbf24">肩部 J2 极限悬臂力矩对比</text>
+
+      <!-- 负载柱状条 -->
+      <text x="16" y="74" font-size="16" fill="#e5e7eb">极限平伸静态弯矩（~0.96 N·m）</text>
+      <rect x="16" y="86" width="150" height="26" rx="4" fill="#fbbf24" />
+      <text x="176" y="105" font-size="16" font-weight="700" fill="#fbbf24">0.96 N·m</text>
+
+      <!-- 堵转力矩柱状条 -->
+      <text x="16" y="144" font-size="16" fill="#e5e7eb">STS3215 12V 堵转力矩（30 kg·cm）</text>
+      <rect x="16" y="156" width="460" height="26" rx="4" fill="#10b981" />
+      <text x="380" y="175" font-size="16" font-weight="700" fill="#064e3b">2.94 N·m (3.06x)</text>
+    </g>
+
+    <g transform="translate(20, 298)">
+      <rect width="512" height="230" rx="8" fill="#111827" stroke="#334155" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#38bdf8">1:345 全金属齿轮箱工程收益</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• 安全系数 Sk = 2.94 / 0.96 ≈ 3.06 &gt; 2.0</text>
+      <text x="16" y="106" font-size="17" fill="#e5e7eb">• 静置持姿电流低，不易下垂或过热保护</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• 金属齿抗冲击，启停加减速不易打齿扫齿</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• 高减速比降低空载转速波动，动作更稳</text>
+      <text x="16" y="208" font-size="16" fill="#94a3b8">注：低齿比或塑料齿舵机在 350mm 悬臂下极易点头颤抖</text>
+    </g>
+  </g>
+
+  <!-- 右侧：磁编码器 vs 电位器 -->
+  <g transform="translate(612, 114)">
+    <rect width="552" height="550" rx="10" fill="url(#cardGrad)" stroke="#a855f7" stroke-width="2" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#c084fc">2. 12 位磁编码器 vs 传统碳膜电位器</text>
+
+    <g transform="translate(20, 60)">
+      <rect width="512" height="220" rx="8" fill="#111827" stroke="#10b981" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#34d399">STS3215 非接触式磁编码器</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• 分辨率：4096 ticks / 圈（0.088° / 格）</text>
+      <text x="16" y="106" font-size="17" fill="#e5e7eb">• 寿命：无物理电刷磨损，360° 连续检测</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• 死区控制：出厂 ±1 tick 死区，零点不震颤</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• 双向遥测：实时回传位置/电流/电压/温度</text>
+      <text x="16" y="206" font-size="16" fill="#34d399">支持 Torque off 卸力后手动掰动读取 Init Pose</text>
+    </g>
+
+    <g transform="translate(20, 298)">
+      <rect width="512" height="230" rx="8" fill="#111827" stroke="#ef4444" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#f87171">普通 PWM 舵机碳膜电位器（淘汰）</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• 接触磨损：长期往复摆动后阻值漂移抖动</text>
+      <text x="16" y="106" font-size="17" fill="#e5e7eb">• 无反馈：单向发 PWM，不知是否堵转或到位</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• 角度受限：通常仅 180° 物理限位块</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• 走线复杂：5 颗舵机需 15 根线穿过转塔</text>
+      <text x="16" y="208" font-size="16" fill="#f87171">无法满足桌面机器人长时间静置与拟人运动要求</text>
+    </g>
+  </g>
+
+  <text x="40" y="696" font-size="16" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · 微型执行器与精密传动仿真验证平台</text>
+  <text x="1160" y="696" font-size="16" fill="#4b5563" text-anchor="end">ansv.net</text>
+</svg>

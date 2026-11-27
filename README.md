@@ -43,6 +43,7 @@ lelamp-build-guide/
 | **1.2** | Power & Control Topology: Half-Duplex Bus & Type-C PD 12V | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/01b-power-and-control-topology/) |
 | **1.3** | 5-DOF Kinematics & Workspace: Joint Roles, Reach & Ticks | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/01c-5dof-kinematics-and-workspace/) |
 | **2.1** | ¥731 End-to-End Hardware Selection & Pitfall-Free BOM | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/) |
+| **2.2** | Why a 65° Short Lens and 1:345 Gear Ratio? | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/02b-lens-fov-and-gear-ratio/) |
 | **4.2** | Pre-Assembly: FD Servo ID Flashing, 2047 Centering & Bus Test | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04b-servo-id-calibration-and-power-on-test/) |
 | **4.3** | ESP32-CAM Firmware, 5V Buck, WS2812B & Bench Integration | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04c-esp32-firmware-and-servo-driver/) |
 

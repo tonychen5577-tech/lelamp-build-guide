@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1196" height="716" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <text x="40" y="54" font-size="28" font-weight="700" fill="#f3f4f6">1:345 Metal Gearbox Torque Margin &amp; 12-Bit Magnetic Encoder</text>
+  <text x="40" y="86" font-size="18" fill="#9ca3af">Cantilever Load Case (L ≈ 350 mm, Lamp Head ~280–350 g)</text>
+
+  <!-- Left: Gearbox Torque -->
+  <g transform="translate(36, 114)">
+    <rect width="552" height="550" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="2" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#38bdf8">1. Why 1:345 High Reduction Ratio?</text>
+
+    <g transform="translate(20, 60)">
+      <rect width="512" height="220" rx="8" fill="#111827" stroke="#334155" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#fbbf24">Shoulder J2 Cantilever Torque Margin</text>
+
+      <text x="16" y="74" font-size="16" fill="#e5e7eb">Max Static Gravity Torque (~0.96 N·m)</text>
+      <rect x="16" y="86" width="150" height="26" rx="4" fill="#fbbf24" />
+      <text x="176" y="105" font-size="16" font-weight="700" fill="#fbbf24">0.96 N·m</text>
+
+      <text x="16" y="144" font-size="16" fill="#e5e7eb">STS3215 12V Stall Torque (30 kg·cm)</text>
+      <rect x="16" y="156" width="460" height="26" rx="4" fill="#10b981" />
+      <text x="345" y="175" font-size="16" font-weight="700" fill="#064e3b">2.94 N·m (3.06x)</text>
+    </g>
+
+    <g transform="translate(20, 298)">
+      <rect width="512" height="230" rx="8" fill="#111827" stroke="#334155" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#38bdf8">1:345 Metal Gearbox Benefits</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• Safety factor Sk = 2.94 / 0.96 ≈ 3.06 &gt; 2.0</text>
+      <text x="16" y="106" font-size="17" fill="#e5e7eb">• Low holding current; no sag or thermal trip</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• Metal gears resist start/stop shock loads</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• Smooth low-speed motion under load</text>
+      <text x="16" y="208" font-size="16" fill="#94a3b8">Plastic-gear servos nod &amp; oscillate on a 350mm arm</text>
+    </g>
+  </g>
+
+  <!-- Right: Magnetic Encoder vs Potentiometer -->
+  <g transform="translate(612, 114)">
+    <rect width="552" height="550" rx="10" fill="url(#cardGrad)" stroke="#a855f7" stroke-width="2" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#c084fc">2. 12-Bit Magnetic Encoder vs. Potentiometer</text>
+
+    <g transform="translate(20, 60)">
+      <rect width="512" height="220" rx="8" fill="#111827" stroke="#10b981" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#34d399">STS3215 Contactless Magnetic Encoder</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• Resolution: 4096 ticks/rev (0.088°/tick)</text>
+      <text x="16" y="106" font-size="17" fill="#e5e7eb">• Zero brush wear; 360° continuous sensing</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• ±1 tick deadband prevents zero-point jitter</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• Live telemetry: position, current, V, temp</text>
+      <text x="16" y="206" font-size="16" fill="#34d399">Reads hand-posed Init Pose under Torque off</text>
+    </g>
+
+    <g transform="translate(20, 298)">
+      <rect width="512" height="230" rx="8" fill="#111827" stroke="#ef4444" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#f87171">Standard PWM Carbon Potentiometer (Avoid)</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• Contact wear causes drift &amp; jitter over time</text>
+      <text x="16" y="106" font-size="17" fill="#e5e7eb">• No feedback: blind to stalls or arrival</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• Hard physical stops (~180° max travel)</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• 15 separate wires through turret for 5 axes</text>
+      <text x="16" y="208" font-size="16" fill="#f87171">Unsuitable for long-life desktop robotics</text>
+    </g>
+  </g>
+
+  <text x="40" y="696" font-size="16" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · Precision Actuators &amp; Transmission</text>
+  <text x="1160" y="696" font-size="16" fill="#4b5563" text-anchor="end">ansv.net</text>
+</svg>

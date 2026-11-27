@@ -30,6 +30,7 @@ lelamp-build-guide/
 | **1.2** | 动力与控制拓扑：单线半双工总线菊花链与 PD 12V 诱骗 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/01b-power-and-control-topology/) |
 | **1.3** | 5-DOF 运动学与工作空间：关节分工、臂展与角度换算 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/01c-5dof-kinematics-and-workspace/) |
 | **2.1** | 731 元从零打造：全链路硬件选型与防坑 BOM 实录 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/) |
+| **2.2** | 为什么必须选 65° 短镜头与 1:345 齿比？核心机电选型考量 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/02b-lens-fov-and-gear-ratio/) |
 | **4.2** | 上机装配必修课：FD 软件舵机 ID 烧录、2047 回中与串联实测 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04b-servo-id-calibration-and-power-on-test/) |
 | **4.3** | 打通机电经脉：ESP32-CAM 固件部署、灯带焊接与全系统联调 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04c-esp32-firmware-and-servo-driver/) |
 

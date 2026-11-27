@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#131c2e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="1196" height="716" fill="none" stroke="#1f2937" stroke-width="2" rx="12" />
+
+  <text x="40" y="54" font-size="28" font-weight="700" fill="#f3f4f6">OV2640 镜头选型对比：65° 标准短镜头 vs 广角鱼眼长镜头</text>
+  <text x="40" y="86" font-size="18" fill="#9ca3af">灯头视窗 Ø108.5 mm / 中心开孔 Ø14 mm · 典型桌面交互距离 400～600 mm</text>
+
+  <!-- 左侧：65° 标准短镜头（推荐） -->
+  <g transform="translate(36, 114)">
+    <rect width="552" height="550" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="2" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#34d399">1. 65° 标准短镜头（本项目选型）</text>
+
+    <!-- 结构装配示意 -->
+    <g transform="translate(20, 58)">
+      <rect width="512" height="210" rx="8" fill="#111827" stroke="#334155" />
+      <text x="16" y="30" font-size="17" font-weight="700" fill="#cbd5e1">结构装配：平齐嵌入 Ø14 mm 视窗孔</text>
+
+      <!-- 亚克力视窗 -->
+      <rect x="190" y="52" width="14" height="136" rx="3" fill="#e2e8f0" fill-opacity="0.8" />
+      <rect x="190" y="96" width="14" height="48" fill="#111827" />
+      <text x="148" y="74" font-size="16" fill="#94a3b8" text-anchor="end">亚克力视窗</text>
+
+      <!-- ESP32-CAM + 短镜头 -->
+      <rect x="120" y="84" width="32" height="72" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+      <rect x="152" y="102" width="44" height="36" rx="4" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+
+      <!-- 65度视场角扇形 -->
+      <polygon points="196,120 470,48 470,192" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-width="2" stroke-dasharray="6,4" />
+      <text x="355" y="126" font-size="18" font-weight="700" fill="#34d399">FOV ≈ 65°</text>
+      <text x="20" y="192" font-size="16" fill="#34d399">无凸出遮挡，后方空间留给 MP1584EN 与灯带</text>
+    </g>
+
+    <!-- 光学与桌面表现 -->
+    <g transform="translate(20, 286)">
+      <rect width="512" height="242" rx="8" fill="#111827" stroke="#334155" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#34d399">桌面成像特性（500 mm 距离）</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• 横向取景宽度：约 550～650 mm</text>
+      <text x="16" y="106" font-size="17" fill="#e5e7eb">• 覆盖范围：恰好框住桌面操作区与人脸</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• 边缘畸变：低畸变，直线基本保持平直</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• 像素利用率：有效目标占画面比例高</text>
+      <text x="16" y="212" font-size="17" font-weight="700" fill="#34d399">结论：免去软件去畸变，ESP32 算力开销最小</text>
+    </g>
+  </g>
+
+  <!-- 右侧：120°/160° 广角鱼眼长镜头 -->
+  <g transform="translate(612, 114)">
+    <rect width="552" height="550" rx="10" fill="url(#cardGrad)" stroke="#ef4444" stroke-width="2" />
+    <text x="20" y="38" font-size="20" font-weight="700" fill="#f87171">2. 120°～160° 广角鱼眼长镜头（不推荐）</text>
+
+    <!-- 结构装配示意 -->
+    <g transform="translate(20, 58)">
+      <rect width="512" height="210" rx="8" fill="#111827" stroke="#334155" />
+      <text x="16" y="30" font-size="17" font-weight="700" fill="#cbd5e1">结构装配：镜筒过长且前端口径超标</text>
+
+      <!-- 亚克力视窗 -->
+      <rect x="190" y="52" width="14" height="136" rx="3" fill="#e2e8f0" fill-opacity="0.8" />
+      <rect x="190" y="96" width="14" height="48" fill="#111827" />
+
+      <!-- ESP32-CAM + 长镜头突出 -->
+      <rect x="105" y="84" width="32" height="72" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+      <rect x="137" y="94" width="95" height="52" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="2" />
+
+      <!-- 160度视场角扇形 -->
+      <polygon points="232,120 350,42 350,198" fill="#ef4444" fill-opacity="0.16" stroke="#f87171" stroke-width="2" stroke-dasharray="6,4" />
+      <text x="355" y="126" font-size="18" font-weight="700" fill="#f87171">FOV 160°</text>
+      <text x="20" y="192" font-size="16" fill="#f87171">镜筒顶住或凸出视窗，易卡住内部走线</text>
+    </g>
+
+    <!-- 光学与桌面表现 -->
+    <g transform="translate(20, 286)">
+      <rect width="512" height="242" rx="8" fill="#111827" stroke="#334155" />
+      <text x="16" y="34" font-size="18" font-weight="700" fill="#f87171">桌面成像痛点（500 mm 距离）</text>
+      <text x="16" y="72" font-size="17" fill="#e5e7eb">• 视场过宽：拍入大量无关墙面与杂物背景</text>
+      <text x="16" y="106" font-size="17" fill="#e5e7eb">• 严重桶形畸变：画面边缘直线弯曲变形</text>
+      <text x="16" y="140" font-size="17" fill="#e5e7eb">• 暗角与眩光：易被灯罩内壁散射光干扰</text>
+      <text x="16" y="174" font-size="17" fill="#e5e7eb">• 像素稀释：人脸与手势在画面中占比过小</text>
+      <text x="16" y="212" font-size="17" font-weight="700" fill="#f87171">结论：增加后期标定负担，且装机干涉风险高</text>
+    </g>
+  </g>
+
+  <text x="40" y="696" font-size="16" fill="#6b7280">ANSV (Actuator Numerical Simulation &amp; Validation) · 微型执行器与精密传动仿真验证平台</text>
+  <text x="1160" y="696" font-size="16" fill="#4b5563" text-anchor="end">ansv.net</text>
+</svg>
