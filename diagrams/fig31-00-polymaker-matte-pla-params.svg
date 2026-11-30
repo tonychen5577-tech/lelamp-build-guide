@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif">
+  <rect width="1200" height="720" fill="#f8fafc" rx="16"/>
+  
+  <!-- Header -->
+  <rect x="28" y="24" width="1144" height="76" rx="12" fill="#0f172a"/>
+  <text x="54" y="58" font-size="22" font-weight="700" fill="#f8fafc">Voron 2.4 × Polymaker 哑光 PLA：6 盘工程分盘与切片参数基准</text>
+  <text x="54" y="84" font-size="16" fill="#94a3b8">设备：Voron 2.4 (300×300 mm) · 0.4 mm 喷嘴 · OrcaSlicer · 冷打板 (Cool Plate)</text>
+
+  <!-- Left Panel: 6-Plate Schedule -->
+  <rect x="28" y="118" width="676" height="574" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="118" width="676" height="46" rx="12" fill="#e2e8f0"/>
+  <rect x="28" y="152" width="676" height="12" fill="#e2e8f0"/>
+  <text x="50" y="148" font-size="18" font-weight="700" fill="#1e293b">一、6 盘分盘排期与耗材实测（总计 16 个结构件）</text>
+
+  <!-- Table Header -->
+  <line x1="44" y1="202" x2="688" y2="202" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="192" font-size="16" font-weight="700" fill="#475569">盘次</text>
+  <text x="116" y="192" font-size="16" font-weight="700" fill="#475569">包含零件与数量</text>
+  <text x="415" y="192" font-size="16" font-weight="700" fill="#475569">支撑/填充策略</text>
+  <text x="580" y="192" font-size="16" font-weight="700" fill="#475569">耗材 / 耗时</text>
+
+  <!-- Row 1 -->
+  <rect x="44" y="210" width="644" height="68" rx="8" fill="#f8fafc"/>
+  <rect x="52" y="226" width="46" height="32" rx="6" fill="#dbeafe"/>
+  <text x="75" y="248" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">P1</text>
+  <text x="116" y="238" font-size="16" font-weight="600" fill="#0f172a">base_cup_x1 (Ø160 mm)</text>
+  <text x="116" y="262" font-size="15" fill="#64748b">底座外杯 · 1 件</text>
+  <text x="415" y="238" font-size="15" fill="#334155">无支撑 · 仅外 Brim</text>
+  <text x="415" y="262" font-size="15" fill="#64748b">外墙 150 / 内墙 220</text>
+  <text x="580" y="238" font-size="16" font-weight="600" fill="#0f172a">130.03 g</text>
+  <text x="580" y="262" font-size="15" fill="#0284c7" font-weight="600">3h 17m (优化后)</text>
+
+  <!-- Row 2 -->
+  <rect x="44" y="286" width="644" height="74" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="52" y="306" width="46" height="32" rx="6" fill="#fef3c7"/>
+  <text x="75" y="328" font-size="16" font-weight="700" fill="#b45309" text-anchor="middle">P2</text>
+  <text x="116" y="314" font-size="16" font-weight="600" fill="#0f172a">base_bottom + bezel + head_cap</text>
+  <text x="116" y="338" font-size="15" fill="#64748b">+ plate_espcam_ws_x1 · 4 件</text>
+  <text x="415" y="314" font-size="15" fill="#334155">3 墙 · 仅外 Brim</text>
+  <text x="415" y="338" font-size="15" fill="#b45309">竖立细卡扣易脆断</text>
+  <text x="580" y="314" font-size="16" font-weight="600" fill="#0f172a">94.95 g</text>
+  <text x="580" y="338" font-size="15" fill="#475569">3h 59m (实测)</text>
+
+  <!-- Row 3 -->
+  <rect x="44" y="368" width="644" height="68" rx="8" fill="#f8fafc"/>
+  <rect x="52" y="386" width="46" height="32" rx="6" fill="#dcfce7"/>
+  <text x="75" y="408" font-size="16" font-weight="700" fill="#15803d" text-anchor="middle">P3</text>
+  <text x="116" y="396" font-size="16" font-weight="600" fill="#0f172a">pod_lid_x3 (×3) + rear_plate (×3)</text>
+  <text x="116" y="420" font-size="15" fill="#64748b">关节盖与后盖板 · 6 件</text>
+  <text x="415" y="396" font-size="15" fill="#334155">无支撑 · 平面铺排</text>
+  <text x="415" y="420" font-size="15" fill="#15803d">Exclude Object 兜底</text>
+  <text x="580" y="396" font-size="16" font-weight="600" fill="#0f172a">54.56 g</text>
+  <text x="580" y="420" font-size="15" fill="#475569">2h 40m</text>
+
+  <!-- Row 4 -->
+  <rect x="44" y="444" width="644" height="74" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="52" y="464" width="46" height="32" rx="6" fill="#fce7f3"/>
+  <text x="75" y="486" font-size="16" font-weight="700" fill="#be185d" text-anchor="middle">P4</text>
+  <text x="116" y="472" font-size="16" font-weight="600" fill="#0f172a">shade_x1 (高 146.40 mm / 732 层)</text>
+  <text x="116" y="496" font-size="15" fill="#64748b">哑光白 PLA 灯罩 · 单打 1 件</text>
+  <text x="415" y="472" font-size="15" fill="#334155">阈值 25° · 仅底板</text>
+  <text x="415" y="496" font-size="15" fill="#be185d">取消“仅支撑关键区域”</text>
+  <text x="580" y="472" font-size="16" font-weight="600" fill="#0f172a">105.73 g</text>
+  <text x="580" y="496" font-size="15" fill="#475569">3h 55m (含撑16.78g)</text>
+
+  <!-- Row 5 -->
+  <rect x="44" y="526" width="644" height="74" rx="8" fill="#f8fafc"/>
+  <rect x="52" y="546" width="46" height="32" rx="6" fill="#ede9fe"/>
+  <text x="75" y="568" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle">P5</text>
+  <text x="116" y="554" font-size="16" font-weight="600" fill="#0f172a">turntable_tower_VOSO + neck_x1</text>
+  <text x="116" y="578" font-size="15" fill="#64748b">核心承重塔与颈部 · 2 件</text>
+  <text x="415" y="554" font-size="15" fill="#334155">4 墙 + 25% 立方体</text>
+  <text x="415" y="578" font-size="15" fill="#6d28d9">普通支撑省下约 2h</text>
+  <text x="580" y="554" font-size="16" font-weight="600" fill="#0f172a">109.76 g</text>
+  <text x="580" y="578" font-size="15" fill="#0284c7" font-weight="600">4h 43m (树状 6h41m)</text>
+
+  <!-- Row 6 -->
+  <rect x="44" y="608" width="644" height="68" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="52" y="626" width="46" height="32" rx="6" fill="#e0f2fe"/>
+  <text x="75" y="648" font-size="16" font-weight="700" fill="#0369a1" text-anchor="middle">P6</text>
+  <text x="116" y="636" font-size="16" font-weight="600" fill="#0f172a">link_x2 (×2, skin down 朝下)</text>
+  <text x="116" y="660" font-size="15" fill="#64748b">机械臂主连杆 · 2 件</text>
+  <text x="415" y="636" font-size="15" fill="#334155">4 墙 + 25% 立方体</text>
+  <text x="415" y="660" font-size="15" fill="#64748b">仅外 Brim · 一次过</text>
+  <text x="580" y="636" font-size="16" font-weight="600" fill="#0f172a">承力刚性盘</text>
+  <text x="580" y="660" font-size="15" fill="#15803d">一次成型无翘边</text>
+
+  <!-- Right Panel: Golden Parameters -->
+  <rect x="724" y="118" width="448" height="574" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="724" y="118" width="448" height="46" rx="12" fill="#0f766e"/>
+  <rect x="724" y="152" width="448" height="12" fill="#0f766e"/>
+  <text x="746" y="148" font-size="18" font-weight="700" fill="#ffffff">二、Polymaker 哑光 PLA 稳定参数基准</text>
+
+  <!-- Card 1: Hotend & Flow -->
+  <rect x="744" y="184" width="408" height="148" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="762" y="212" font-size="17" font-weight="700" fill="#166534">1. 挤出温度与体积流量（防第 2 层撕裂）</text>
+  <text x="762" y="242" font-size="16" fill="#1e293b">• 全程喷嘴温度：<tspan font-weight="700" fill="#0f172a">215 ℃</tspan>（禁止第 2 层骤降到 190 ℃）</text>
+  <text x="762" y="270" font-size="16" fill="#1e293b">• 最大体积速度：<tspan font-weight="700" fill="#0f172a">12～15 mm³/s</tspan>（严禁误设 200）</text>
+  <text x="762" y="298" font-size="16" fill="#1e293b">• 流量比例：<tspan font-weight="700" fill="#0f172a">0.94～0.95</tspan> · 减速层数 <tspan font-weight="700" fill="#0f172a">2 层</tspan></text>
+
+  <!-- Card 2: Bed & Z-Offset -->
+  <rect x="744" y="348" width="408" height="162" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="762" y="376" font-size="17" font-weight="700" fill="#1e40af">2. 冷打板附着与首层 Z-Offset</text>
+  <text x="762" y="406" font-size="16" fill="#1e293b">• 热床温度：全层 <tspan font-weight="700" fill="#0f172a">45 ℃</tspan>（由 35 ℃ 调高防翘边）</text>
+  <text x="762" y="434" font-size="16" fill="#1e293b">• 风扇策略：前 <tspan font-weight="700" fill="#0f172a">2～3 层关闭</tspan>，随后逐层爬坡</text>
+  <text x="762" y="462" font-size="16" fill="#1e293b">• 探针前：<tspan font-weight="700" fill="#0f172a">200 ℃ 热擦嘴 + 回抽 3 mm</tspan>（防残料顶偏）</text>
+  <text x="762" y="490" font-size="16" fill="#1e293b">• Brim：<tspan font-weight="700" fill="#0f172a">仅外 Brim (5～8 mm)</tspan>，避开 M2 沉孔</text>
+
+  <!-- Card 3: Structure & Support -->
+  <rect x="744" y="526" width="408" height="146" rx="10" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+  <text x="762" y="554" font-size="17" font-weight="700" fill="#854d0e">3. 结构强度与支撑边界</text>
+  <text x="762" y="584" font-size="16" fill="#1e293b">• 壳体零件：<tspan font-weight="700" fill="#0f172a">3 墙</tspan>；承重关节：<tspan font-weight="700" fill="#0f172a">4 墙 + 25% 立方体</tspan></text>
+  <text x="762" y="612" font-size="16" fill="#1e293b">• 悬垂支撑：<tspan font-weight="700" fill="#0f172a">25° 阈值 + 仅底板</tspan>（取消仅关键区域）</text>
+  <text x="762" y="640" font-size="16" fill="#1e293b">• 大平底件：优先<tspan font-weight="700" fill="#0f172a">普通支撑</tspan>，避开树状支撑长枝耗时</text>
+</svg>

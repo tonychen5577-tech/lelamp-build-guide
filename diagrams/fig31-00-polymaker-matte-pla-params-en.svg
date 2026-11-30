@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#f8fafc" rx="16"/>
+  
+  <!-- Header -->
+  <rect x="28" y="24" width="1144" height="76" rx="12" fill="#0f172a"/>
+  <text x="54" y="58" font-size="22" font-weight="700" fill="#f8fafc">Voron 2.4 × Polymaker Matte PLA: 6-Plate Schedule &amp; Slicing Baseline</text>
+  <text x="54" y="84" font-size="16" fill="#94a3b8">Printer: Voron 2.4 (300×300 mm) · 0.4 mm Nozzle · OrcaSlicer · Cool Plate</text>
+
+  <!-- Left Panel: 6-Plate Schedule -->
+  <rect x="28" y="118" width="676" height="574" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="118" width="676" height="46" rx="12" fill="#e2e8f0"/>
+  <rect x="28" y="152" width="676" height="12" fill="#e2e8f0"/>
+  <text x="50" y="148" font-size="18" font-weight="700" fill="#1e293b">1. 6-Plate Print Schedule &amp; Measured Output (16 Structural Parts)</text>
+
+  <!-- Table Header -->
+  <line x1="44" y1="202" x2="688" y2="202" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="192" font-size="16" font-weight="700" fill="#475569">Plate</text>
+  <text x="116" y="192" font-size="16" font-weight="700" fill="#475569">Parts &amp; Quantity</text>
+  <text x="405" y="192" font-size="16" font-weight="700" fill="#475569">Support / Infill</text>
+  <text x="572" y="192" font-size="16" font-weight="700" fill="#475569">Mass / Time</text>
+
+  <!-- Row 1 -->
+  <rect x="44" y="210" width="644" height="68" rx="8" fill="#f8fafc"/>
+  <rect x="52" y="226" width="46" height="32" rx="6" fill="#dbeafe"/>
+  <text x="75" y="248" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">P1</text>
+  <text x="116" y="238" font-size="16" font-weight="600" fill="#0f172a">base_cup_x1 (Ø160 mm)</text>
+  <text x="116" y="262" font-size="15" fill="#64748b">Outer base cup · 1 part</text>
+  <text x="405" y="238" font-size="15" fill="#334155">No support · Outer brim</text>
+  <text x="405" y="262" font-size="15" fill="#64748b">Outer 150 / Inner 220</text>
+  <text x="572" y="238" font-size="16" font-weight="600" fill="#0f172a">130.03 g</text>
+  <text x="572" y="262" font-size="15" fill="#0284c7" font-weight="600">3h 17m (tuned)</text>
+
+  <!-- Row 2 -->
+  <rect x="44" y="286" width="644" height="74" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="52" y="306" width="46" height="32" rx="6" fill="#fef3c7"/>
+  <text x="75" y="328" font-size="16" font-weight="700" fill="#b45309" text-anchor="middle">P2</text>
+  <text x="116" y="314" font-size="16" font-weight="600" fill="#0f172a">base_bottom + bezel + head_cap</text>
+  <text x="116" y="338" font-size="15" fill="#64748b">+ plate_espcam_ws_x1 · 4 parts</text>
+  <text x="405" y="314" font-size="15" fill="#334155">3 walls · Outer brim</text>
+  <text x="405" y="338" font-size="15" fill="#b45309">Thin upright clips fragile</text>
+  <text x="572" y="314" font-size="16" font-weight="600" fill="#0f172a">94.95 g</text>
+  <text x="572" y="338" font-size="15" fill="#475569">3h 59m (actual)</text>
+
+  <!-- Row 3 -->
+  <rect x="44" y="368" width="644" height="68" rx="8" fill="#f8fafc"/>
+  <rect x="52" y="386" width="46" height="32" rx="6" fill="#dcfce7"/>
+  <text x="75" y="408" font-size="16" font-weight="700" fill="#15803d" text-anchor="middle">P3</text>
+  <text x="116" y="396" font-size="16" font-weight="600" fill="#0f172a">pod_lid_x3 (×3) + rear_plate (×3)</text>
+  <text x="116" y="420" font-size="15" fill="#64748b">Joint lids &amp; rear plates · 6 parts</text>
+  <text x="405" y="396" font-size="15" fill="#334155">No support · Flat layout</text>
+  <text x="405" y="420" font-size="15" fill="#15803d">Exclude Object fallback</text>
+  <text x="572" y="396" font-size="16" font-weight="600" fill="#0f172a">54.56 g</text>
+  <text x="572" y="420" font-size="15" fill="#475569">2h 40m</text>
+
+  <!-- Row 4 -->
+  <rect x="44" y="444" width="644" height="74" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="52" y="464" width="46" height="32" rx="6" fill="#fce7f3"/>
+  <text x="75" y="486" font-size="16" font-weight="700" fill="#be185d" text-anchor="middle">P4</text>
+  <text x="116" y="472" font-size="16" font-weight="600" fill="#0f172a">shade_x1 (146.40 mm / 732 layers)</text>
+  <text x="116" y="496" font-size="15" fill="#64748b">Matte white PLA shade · Solo print</text>
+  <text x="405" y="472" font-size="15" fill="#334155">25° · Build plate only</text>
+  <text x="405" y="496" font-size="15" fill="#be185d">Uncheck Critical Only</text>
+  <text x="572" y="472" font-size="16" font-weight="600" fill="#0f172a">105.73 g</text>
+  <text x="572" y="496" font-size="15" fill="#475569">3h 55m (sup 16.78g)</text>
+
+  <!-- Row 5 -->
+  <rect x="44" y="526" width="644" height="74" rx="8" fill="#f8fafc"/>
+  <rect x="52" y="546" width="46" height="32" rx="6" fill="#ede9fe"/>
+  <text x="75" y="568" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle">P5</text>
+  <text x="116" y="554" font-size="16" font-weight="600" fill="#0f172a">turntable_tower_VOSO + neck_x1</text>
+  <text x="116" y="578" font-size="15" fill="#64748b">Load tower &amp; neck · 2 parts</text>
+  <text x="405" y="554" font-size="15" fill="#334155">4 walls + 25% Cubic</text>
+  <text x="405" y="578" font-size="15" fill="#6d28d9">Normal support saves ~2h</text>
+  <text x="572" y="554" font-size="16" font-weight="600" fill="#0f172a">109.76 g</text>
+  <text x="572" y="578" font-size="15" fill="#0284c7" font-weight="600">4h 43m (Tree 6h41m)</text>
+
+  <!-- Row 6 -->
+  <rect x="44" y="608" width="644" height="68" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="52" y="626" width="46" height="32" rx="6" fill="#e0f2fe"/>
+  <text x="75" y="648" font-size="16" font-weight="700" fill="#0369a1" text-anchor="middle">P6</text>
+  <text x="116" y="636" font-size="16" font-weight="600" fill="#0f172a">link_x2 (×2, skin down)</text>
+  <text x="116" y="660" font-size="15" fill="#64748b">Main arm links · 2 parts</text>
+  <text x="405" y="636" font-size="15" fill="#334155">4 walls + 25% Cubic</text>
+  <text x="405" y="660" font-size="15" fill="#64748b">Outer brim · Single pass</text>
+  <text x="572" y="636" font-size="16" font-weight="600" fill="#0f172a">Structural</text>
+  <text x="572" y="660" font-size="15" fill="#15803d">Zero warping</text>
+
+  <!-- Right Panel: Golden Parameters -->
+  <rect x="724" y="118" width="448" height="574" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="724" y="118" width="448" height="46" rx="12" fill="#0f766e"/>
+  <rect x="724" y="152" width="448" height="12" fill="#0f766e"/>
+  <text x="746" y="148" font-size="18" font-weight="700" fill="#ffffff">2. Polymaker Matte PLA Verified Baseline</text>
+
+  <!-- Card 1: Hotend & Flow -->
+  <rect x="744" y="184" width="408" height="148" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="762" y="212" font-size="17" font-weight="700" fill="#166534">1. Nozzle Temp &amp; Volumetric Flow</text>
+  <text x="762" y="242" font-size="16" fill="#1e293b">• Nozzle (all layers): <tspan font-weight="700" fill="#0f172a">215 °C</tspan> (no drop to 190 °C)</text>
+  <text x="762" y="270" font-size="16" fill="#1e293b">• Max volumetric speed: <tspan font-weight="700" fill="#0f172a">12–15 mm³/s</tspan> (never 200)</text>
+  <text x="762" y="298" font-size="16" fill="#1e293b">• Flow ratio: <tspan font-weight="700" fill="#0f172a">0.94–0.95</tspan> · Slow layers: <tspan font-weight="700" fill="#0f172a">2</tspan></text>
+
+  <!-- Card 2: Bed & Z-Offset -->
+  <rect x="744" y="348" width="408" height="162" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="762" y="376" font-size="17" font-weight="700" fill="#1e40af">2. Cool Plate Adhesion &amp; Z-Offset</text>
+  <text x="762" y="406" font-size="16" fill="#1e293b">• Bed temp: <tspan font-weight="700" fill="#0f172a">45 °C</tspan> all layers (raised from 35 °C)</text>
+  <text x="762" y="434" font-size="16" fill="#1e293b">• Part cooling fan: <tspan font-weight="700" fill="#0f172a">OFF for first 2–3 layers</tspan></text>
+  <text x="762" y="462" font-size="16" fill="#1e293b">• Pre-probe: <tspan font-weight="700" fill="#0f172a">200 °C hot wipe + 3 mm retract</tspan></text>
+  <text x="762" y="490" font-size="16" fill="#1e293b">• Brim: <tspan font-weight="700" fill="#0f172a">Outer brim only (5–8 mm)</tspan>, clear M2 holes</text>
+
+  <!-- Card 3: Structure & Support -->
+  <rect x="744" y="526" width="408" height="146" rx="10" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+  <text x="762" y="554" font-size="17" font-weight="700" fill="#854d0e">3. Shell Strength &amp; Support Bounds</text>
+  <text x="762" y="584" font-size="16" fill="#1e293b">• Enclosures: <tspan font-weight="700" fill="#0f172a">3 walls</tspan>; Load parts: <tspan font-weight="700" fill="#0f172a">4 walls + 25% Cubic</tspan></text>
+  <text x="762" y="612" font-size="16" fill="#1e293b">• Overhangs: <tspan font-weight="700" fill="#0f172a">25° + Build plate only</tspan> (no Critical Only)</text>
+  <text x="762" y="640" font-size="16" fill="#1e293b">• Flat-base parts: use <tspan font-weight="700" fill="#0f172a">Normal support</tspan> over Tree</text>
+</svg>
