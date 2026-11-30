@@ -28,7 +28,7 @@ lelamp-build-guide/
 ├── bom/bom-checklist.md           # Verified BOM, unit prices & procurement pitfalls
 ├── diagrams/                      # High-readability ZH & EN vector wiring/SOP diagrams
 ├── docs/bench-debug-checklist.md  # Quick bench test & troubleshooting reference
-├── slicing/                       # Voron 2.4 / OrcaSlicer .3mf profiles (upcoming)
+├── slicing/                       # Voron 2.4 / OrcaSlicer .3mf profiles (lamp-voron24-pla.3mf)
 ├── firmware/                      # Future Web UI & control enhancements
 └── vision/                        # Future OpenCV / edge vision tracking experiments
 ```

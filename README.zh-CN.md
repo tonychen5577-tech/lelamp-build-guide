@@ -15,7 +15,7 @@ lelamp-build-guide/
 ├── bom/bom-checklist.md           # 实付 BOM 清单、采购规格与避坑红线
 ├── diagrams/                      # 中英文高清 SVG 架构图、拓扑图、SOP 与接线图谱
 ├── docs/bench-debug-checklist.md  # 桌面联调速查表（FD 1M 波特率、ESP32 五项故障排查）
-├── slicing/                       # 3D 打印结构件排盘与 OrcaSlicer 切片配置（待补充）
+├── slicing/                       # 3D 打印结构件排盘与 OrcaSlicer 切片配置（lamp-voron24-pla.3mf）
 ├── firmware/                      # 后续控制 UI 与固件优化（待补充）
 └── vision/                        # 后续视觉追踪与大模型交互实验（待补充）
 ```
