@@ -57,8 +57,8 @@
   <rect x="52" y="464" width="46" height="32" rx="6" fill="#fce7f3"/>
   <text x="75" y="486" font-size="16" font-weight="700" fill="#be185d" text-anchor="middle">P4</text>
   <text x="116" y="472" font-size="16" font-weight="600" fill="#0f172a">shade_x1 (146.40 mm / 732 layers)</text>
-  <text x="116" y="496" font-size="15" fill="#64748b">Matte white PLA shade · Solo print</text>
-  <text x="405" y="472" font-size="15" fill="#334155">25° · Build plate only</text>
+  <text x="116" y="496" font-size="15" fill="#64748b">Matte Ash Gray PLA · Solo print</text>
+  <text x="405" y="472" font-size="15" fill="#334155">Tree(auto) · 25° · Bed only</text>
   <text x="405" y="496" font-size="15" fill="#be185d">Uncheck Critical Only</text>
   <text x="572" y="472" font-size="16" font-weight="600" fill="#0f172a">105.73 g</text>
   <text x="572" y="496" font-size="15" fill="#475569">3h 55m (sup 16.78g)</text>

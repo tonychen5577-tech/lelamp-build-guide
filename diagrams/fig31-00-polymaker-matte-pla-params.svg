@@ -57,8 +57,8 @@
   <rect x="52" y="464" width="46" height="32" rx="6" fill="#fce7f3"/>
   <text x="75" y="486" font-size="16" font-weight="700" fill="#be185d" text-anchor="middle">P4</text>
   <text x="116" y="472" font-size="16" font-weight="600" fill="#0f172a">shade_x1 (高 146.40 mm / 732 层)</text>
-  <text x="116" y="496" font-size="15" fill="#64748b">哑光白 PLA 灯罩 · 单打 1 件</text>
-  <text x="415" y="472" font-size="15" fill="#334155">阈值 25° · 仅底板</text>
+  <text x="116" y="496" font-size="15" fill="#64748b">哑光岩石灰 PLA 灯罩 · 单打 1 件</text>
+  <text x="415" y="472" font-size="15" fill="#334155">树状(自动) · 25° · 仅底板</text>
   <text x="415" y="496" font-size="15" fill="#be185d">取消“仅支撑关键区域”</text>
   <text x="580" y="472" font-size="16" font-weight="600" fill="#0f172a">105.73 g</text>
   <text x="580" y="496" font-size="15" fill="#475569">3h 55m (含撑16.78g)</text>
