@@ -33,6 +33,7 @@ lelamp-build-guide/
 | **2.2** | 为什么必须选 65° 短镜头与 1:345 齿比？核心机电选型考量 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/02b-lens-fov-and-gear-ratio/) |
 | **3.1** | Voron 2.4 热床排盘与 Polymaker 哑光 PLA 结构件制造实战 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/03-3d-printing-and-slicing-troubleshooting/) |
 | **3.2** | 开源硬件二次定制、承力分级与 M2 圆头自攻丝避坑 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/03b-custom-cad-and-structural-design/) |
+| **4.1** | 机械臂布线艺术与全机总装实战：隐藏线槽、100 mm 伸缩圈与零位标定 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04-arm-wiring-assembly-and-calibration/) |
 | **4.2** | 上机装配必修课：FD 软件舵机 ID 烧录、2047 回中与串联实测 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04b-servo-id-calibration-and-power-on-test/) |
 | **4.3** | 打通机电经脉：ESP32-CAM 固件部署、灯带焊接与全系统联调 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04c-esp32-firmware-and-servo-driver/) |
 
