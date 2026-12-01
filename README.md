@@ -42,7 +42,7 @@ lelamp-build-guide/
 | **1.1** | System Architecture: Serial Bus Servos & Embodied Interaction | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/01-system-architecture/) |
 | **1.2** | Power & Control Topology: Half-Duplex Bus & Type-C PD 12V | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/01b-power-and-control-topology/) |
 | **1.3** | 5-DOF Kinematics & Workspace: Joint Roles, Reach & Ticks | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/01c-5dof-kinematics-and-workspace/) |
-| **2.1** | ¥731 End-to-End Hardware Selection & Pitfall-Free BOM | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/) |
+| **2.1** | ¥878 Net Unit BOM & ¥1,168 Full-Kit Auxiliaries Log | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/) |
 | **2.2** | Why a 65° Short Lens and 1:345 Gear Ratio? | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/02b-lens-fov-and-gear-ratio/) |
 | **3.1** | Voron 2.4 Plate Layout & Polymaker Matte PLA Printing | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/03-3d-printing-and-slicing-troubleshooting/) |
 | **3.2** | SolidWorks CAD Mod, Load Tiering & M2 Fastener Pitfalls | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/03b-custom-cad-and-structural-design/) |

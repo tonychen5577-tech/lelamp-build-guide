@@ -29,7 +29,7 @@ lelamp-build-guide/
 | **1.1** | 系统架构拆解：串行总线舵机、Type-C 供电与交互架构 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/01-system-architecture/) |
 | **1.2** | 动力与控制拓扑：单线半双工总线菊花链与 PD 12V 诱骗 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/01b-power-and-control-topology/) |
 | **1.3** | 5-DOF 运动学与工作空间：关节分工、臂展与角度换算 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/01c-5dof-kinematics-and-workspace/) |
-| **2.1** | 731 元从零打造：全链路硬件选型与防坑 BOM 实录 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/) |
+| **2.1** | 单台 ¥878 净用料与 ¥1,168 从零全套 BOM 实录（含辅料工具） | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/) |
 | **2.2** | 为什么必须选 65° 短镜头与 1:345 齿比？核心机电选型考量 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/02b-lens-fov-and-gear-ratio/) |
 | **3.1** | Voron 2.4 热床排盘与 Polymaker 哑光 PLA 结构件制造实战 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/03-3d-printing-and-slicing-troubleshooting/) |
 | **3.2** | 开源硬件二次定制、承力分级与 M2 圆头自攻丝避坑 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/03b-custom-cad-and-structural-design/) |
