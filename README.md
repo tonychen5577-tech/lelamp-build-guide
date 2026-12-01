@@ -46,9 +46,9 @@ lelamp-build-guide/
 | **2.2** | Why a 65° Short Lens and 1:345 Gear Ratio? | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/02b-lens-fov-and-gear-ratio/) |
 | **3.1** | Voron 2.4 Plate Layout & Polymaker Matte PLA Printing | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/03-3d-printing-and-slicing-troubleshooting/) |
 | **3.2** | SolidWorks CAD Mod, Load Tiering & M2 Fastener Pitfalls | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/03b-custom-cad-and-structural-design/) |
-| **4.1** | Full Assembly, Concealed Routing, 100 mm Loop & Zero Calibration | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04-arm-wiring-assembly-and-calibration/) |
-| **4.2** | Pre-Assembly: FD Servo ID Flashing, 2047 Centering & Bus Test | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04b-servo-id-calibration-and-power-on-test/) |
-| **4.3** | ESP32-CAM Firmware, 5V Buck, WS2812B & Bench Integration | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04c-esp32-firmware-and-servo-driver/) |
+| **4.1** | Pre-Assembly: FD Servo ID Flashing, 2047 Centering & Bus Test | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04b-servo-id-calibration-and-power-on-test/) |
+| **4.2** | ESP32-CAM Firmware, 5V Buck, WS2812B & Bench Integration | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04c-esp32-firmware-and-servo-driver/) |
+| **4.3** | Full Assembly, Concealed Routing, 100 mm Loop & Zero Calibration | [Read EN](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/04-arm-wiring-assembly-and-calibration/) |
 
 ---
 
