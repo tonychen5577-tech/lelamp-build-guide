@@ -12,11 +12,16 @@
 lelamp-build-guide/
 ├── README.md                      # 英文主页
 ├── README.zh-CN.md                # 中文主页
-├── bom/bom-checklist.md           # 实付 BOM 清单、采购规格与避坑红线
+├── bom/
+│   ├── bom-checklist.md           # 实付 BOM 清单、采购规格与避坑红线
+│   └── ANSV-LeLamp-BOM.xlsx       # 实付完整 BOM 总账（单台净物料 vs 从零全套）
 ├── diagrams/                      # 中英文高清 SVG 架构图、拓扑图、SOP 与接线图谱
 ├── docs/bench-debug-checklist.md  # 桌面联调速查表（FD 1M 波特率、ESP32 五项故障排查）
+├── stl/                           # 全套 17 个结构件 STL 源文件（基于 MIT 协议衍生）
 ├── slicing/                       # 3D 打印结构件排盘与 OrcaSlicer 切片配置（lamp-voron24-pla.3mf）
-├── firmware/                      # 后续控制 UI 与固件优化（待补充）
+├── firmware/
+│   ├── FLASH_GUIDE.md             # 硬件接线、PlatformIO 编译、OTA 安全模式与 esptool 烧录指南
+│   └── espcam/                    # ESP32-CAM 双语 Web 控制台与示教回放完整固件源码
 └── vision/                        # 后续视觉追踪与大模型交互实验（待补充）
 ```
 

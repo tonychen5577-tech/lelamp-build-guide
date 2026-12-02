@@ -25,11 +25,16 @@ This repository organizes all verified diagrams, BOM notes, and future `.3mf` sl
 lelamp-build-guide/
 ├── README.md                      # Project overview (English)
 ├── README.zh-CN.md                # Project overview (Chinese)
-├── bom/bom-checklist.md           # Verified BOM, unit prices & procurement pitfalls
+├── bom/
+│   ├── bom-checklist.md           # Verified BOM, unit prices & procurement pitfalls
+│   └── ANSV-LeLamp-BOM.xlsx       # Complete purchase ledger (net unit vs. full kit)
 ├── diagrams/                      # High-readability ZH & EN vector wiring/SOP diagrams
 ├── docs/bench-debug-checklist.md  # Quick bench test & troubleshooting reference
+├── stl/                           # 17 3D-printable STL structural parts (MIT derived)
 ├── slicing/                       # Voron 2.4 / OrcaSlicer .3mf profiles (lamp-voron24-pla.3mf)
-├── firmware/                      # Future Web UI & control enhancements
+├── firmware/
+│   ├── FLASH_GUIDE.md             # Wiring, PlatformIO, OTA safe mode & esptool SOP
+│   └── espcam/                    # ESP32-CAM bilingual Web UI & teach-replay firmware
 └── vision/                        # Future OpenCV / edge vision tracking experiments
 ```
 
