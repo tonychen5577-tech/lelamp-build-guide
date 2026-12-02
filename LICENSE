@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2026 Tony Chen (ANSV)
+Copyright (c) 2025-2026 norma-core contributors (upstream hardware STL & base ESP32 firmware: https://github.com/norma-core/norma-core)
+Copyright (c) 2026 Tony Chen (ANSV) — derivative enhancements (teach-by-hand trajectory replay, bilingual Web UI, 3-boot OTA safe mode, VOSO CAD customization, 6-plate OrcaSlicer profile, BOM & engineering documentation)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -2,7 +2,18 @@
 
 [中文文档 (Chinese)](./README.zh-CN.md) | [Full Illustrated Manual (EN)](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/) | [完整图文专栏 (中文)](https://ansv.net/knowledge-base/5dof-robotic-lamp/)
 
-Step-by-step hardware build guide, verified BOM, wiring diagrams, bench debugging checklists, 3D-printing profiles, and future firmware/vision extensions for the **5-DOF LeLamp** desktop robotic lamp, based on upstream [`norma-core/norma-core`](https://github.com/norma-core/norma-core).
+Step-by-step hardware build guide, verified BOM, wiring diagrams, 3D-printing profiles, and **enhanced ESP32-CAM firmware** for the **5-DOF LeLamp** desktop robotic lamp, derived from the MIT-licensed [`norma-core/norma-core`](https://github.com/norma-core/norma-core).
+
+---
+
+## ✨ What's New (ANSV Enhancements Over Upstream)
+
+- **Teach-by-Hand 2-Minute Trajectory Replay** ([Chapter 5.1](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/05-hand-teaching-replay-and-ota-safemode/)): Put all 5 servos in torque-off mode, pose the lamp manually, record at 20 Hz for up to 2 minutes, and play back in **Constant-Speed Smooth** or **1:1 Original-Speed** mode (`0.5×–2.0×`, loop, script export with WS2812B lighting).
+- **Single-Screen Bilingual Web Console (`EN / 中文`)**: Zero-scroll 3-column UI combining WS2812B lighting scenes, 5-axis sliders, 8-column live servo telemetry, vision stream, and teach-replay controls.
+- **3-Boot OTA Safe Mode**: Automatically enters minimal Wi-Fi + OTA recovery mode after 3 consecutive boot crashes within 12 seconds so sealed lamp heads never require teardown.
+- **Ready-to-Build Hardware Package**: 17 STL parts ([`stl/`](./stl/)), 6-plate Voron 2.4 / OrcaSlicer project ([`slicing/lamp-voron24-pla.3mf`](./slicing/lamp-voron24-pla.3mf)), verified BOM ledger ([`ANSV-LeLamp-BOM.xlsx`](./bom/ANSV-LeLamp-BOM.xlsx)), and bilingual [`FLASH_GUIDE`](./firmware/FLASH_GUIDE.md).
+
+![ANSV Embodied AI Robotic Lamp Bilingual Web Console](./diagrams/ansv_lamp_web_ui_stage5.png)
 
 ---
 

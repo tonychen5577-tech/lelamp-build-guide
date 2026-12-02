@@ -2,7 +2,18 @@
 
 [English](./README.md) | [完整图文专栏 (ansv.net)](https://ansv.net/knowledge-base/5dof-robotic-lamp/) | [English Manual](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/)
 
-本仓库整理了 5-DOF 桌面机器人台灯（**LeLamp**，基于上游开源项目 [`norma-core/norma-core`](https://github.com/norma-core/norma-core)）的**装机实操笔记、防坑 BOM 清单、高清 SVG 接线图谱、桌面联调排查清单**，后续将持续补充 **Voron 2.4 / OrcaSlicer 切片配置（`.3mf`）**、**Web 控制界面优化**以及 **OpenCV 视觉追踪扩展**。
+本仓库整理了 5-DOF 桌面机器人台灯（**LeLamp**，基于 MIT 协议开源项目 [`norma-core/norma-core`](https://github.com/norma-core/norma-core) 衍生开发）的**全套结构件 STL、OrcaSlicer 切片工程、实付 BOM、高清接线图谱**，以及深度重构的 **ESP32-CAM 示教回放固件与双语 Web 控制台**。
+
+---
+
+## ✨ 相比原版的核心增强（ANSV 衍生版亮点）
+
+- **手掰示教 2 分钟录制与双模式回放**（[5.1 实战详解](https://ansv.net/knowledge-base/5dof-robotic-lamp/05-hand-teaching-replay-and-ota-safemode/)）：一键卸力后直接用手掰动机械臂示教，后台 20 Hz 采样最长支持 **2 分钟** 轨迹录制；支持 **匀速平滑模式** 与 **1:1 原速模式**、`0.5×～2.0×` 倍速、循环播放与 WS2812B 灯效混编。
+- **一屏三栏中英双语 Web 控制台（`EN / 中文`）**：无需滚屏即可同时操控环形光效、五轴滑块、8 列总线实时遥测与示教回放区。
+- **3 次异常重启 OTA 安全模式**：开机 12 秒内连续崩溃重启 3 次自动进入纯 Wi-Fi + OTA 救砖模式，封闭灯头无需拆壳接杜邦线。
+- **开箱即用工程包**：全套 17 件 STL（[`stl/`](./stl/)）、Voron 2.4 6 盘切片工程（[`lamp-voron24-pla.3mf`](./slicing/lamp-voron24-pla.3mf)）、实付 BOM 总账（[`ANSV-LeLamp-BOM.xlsx`](./bom/ANSV-LeLamp-BOM.xlsx)）及中英双语烧录指南（[`FLASH_GUIDE.zh-CN.md`](./firmware/FLASH_GUIDE.zh-CN.md)）。
+
+![ANSV 具身智能机器人台灯双语 Web 控制台](./diagrams/ansv_lamp_web_ui_stage5.png)
 
 ---
 
