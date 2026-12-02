@@ -20,7 +20,8 @@ lelamp-build-guide/
 ├── stl/                           # 全套 17 个结构件 STL 源文件（基于 MIT 协议衍生）
 ├── slicing/                       # 3D 打印结构件排盘与 OrcaSlicer 切片配置（lamp-voron24-pla.3mf）
 ├── firmware/
-│   ├── FLASH_GUIDE.md             # 硬件接线、PlatformIO 编译、OTA 安全模式与 esptool 烧录指南
+│   ├── FLASH_GUIDE.zh-CN.md       # 硬件接线、PlatformIO 编译、OTA 安全模式与 esptool 烧录指南（中文）
+│   ├── FLASH_GUIDE.md             # Flashing & recovery guide (English)
 │   └── espcam/                    # ESP32-CAM 双语 Web 控制台与示教回放完整固件源码
 └── vision/                        # 后续视觉追踪与大模型交互实验（待补充）
 ```

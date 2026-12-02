@@ -33,7 +33,8 @@ lelamp-build-guide/
 ├── stl/                           # 17 3D-printable STL structural parts (MIT derived)
 ├── slicing/                       # Voron 2.4 / OrcaSlicer .3mf profiles (lamp-voron24-pla.3mf)
 ├── firmware/
-│   ├── FLASH_GUIDE.md             # Wiring, PlatformIO, OTA safe mode & esptool SOP
+│   ├── FLASH_GUIDE.md             # Wiring, PlatformIO, OTA safe mode & esptool SOP (EN)
+│   ├── FLASH_GUIDE.zh-CN.md       # Flashing & recovery guide (Chinese)
 │   └── espcam/                    # ESP32-CAM bilingual Web UI & teach-replay firmware
 └── vision/                        # Future OpenCV / edge vision tracking experiments
 ```

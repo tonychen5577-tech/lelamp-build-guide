@@ -1,88 +1,90 @@
-# ANSV 具身智能机器人台灯固件烧录指南
+# ANSV Embodied AI Robotic Lamp Firmware Flashing Guide
 
-适用主控：**AI-Thinker ESP32-CAM**（分区方案：`min_spiffs.csv`，支持双槽无线 OTA 与 4MB PSRAM 示教缓存）。
+[中文版 (Chinese)](./FLASH_GUIDE.zh-CN.md) | [Back to Repo](../README.md)
+
+Target MCU: **AI-Thinker ESP32-CAM** (Partition scheme: `min_spiffs.csv`, dual-slot wireless OTA + 4 MB PSRAM teach-replay buffer).
 
 ---
 
-## 一、 烧录前硬件接线准备
+## 1. Pre-Flashing Hardware Wiring
 
-### 情况 A：使用 ESP32-CAM 配套烧录底座（推荐，最简单）
-1. 将 ESP32-CAM 直接插到配套烧录底座上；
-2. 用 **带数据传输线芯的 Micro-USB 数据线** 连电脑（注意：纯充电线识别不出 COM 口）；
-3. 烧录底座一般会自动拉低 `IO0`，若提示等待连接，可按住底座 **`IO0` 按键**不放，短按一次 **`RST` 复位键**后再松开 `IO0`。
+### Option A: ESP32-CAM Programmer Base (Recommended)
+1. Seat the ESP32-CAM firmly onto its matching CH340 programmer base.
+2. Connect to your PC using a **data-capable Micro-USB cable** (charge-only cables have no `D+/D-` wires and will not enumerate a `COM` port).
+3. The programmer base normally pulls `IO0` low automatically. If `esptool` hangs on `Connecting...`, hold the **`IO0`** button, press and release **`RST`**, then release **`IO0`**.
 
-### 情况 B：已装入灯头 / 使用 USB-TTL（CP2102 / CH340）杜邦线直连
-> 务必确保台灯主电源断开或共地正确，**严禁 12V 碰触 ESP32 引脚**。
+### Option B: Installed in Lamp Head / USB-TTL (CP2102 / CH340) Jumpers
+> Disconnect main 12V lamp power or verify common ground first. **Never touch any ESP32 pin with 12V.**
 
-| USB-TTL 引脚 | ESP32-CAM 引脚 | 说明 |
+| USB-TTL Pin | ESP32-CAM Pin | Notes |
 | :--- | :--- | :--- |
-| `5V` | `5V` | 必须接 `5V`，不要接 `3V3` |
-| `GND` | `GND` | 务必接真 `GND`（不要误插旁边的 `GND/R` 复位脚） |
-| `RXD` | `U0T`（GPIO1） | 交叉连接 |
-| `TXD` | `U0R`（GPIO3） | 交叉连接 |
-| **下载跳线** | **`IO0` ↔ `GND`** | **烧录前必须短接**进入下载模式；**烧录完成后必须拔掉**再按 `RST` 才能正常运行 |
+| `5V` | `5V` | Connect to `5V`, **never `3V3`** |
+| `GND` | `GND` | Use true `GND` (avoid the corner `GND/R` reset pin) |
+| `RXD` | `U0T` (`GPIO1`) | Cross-connect TX/RX |
+| `TXD` | `U0R` (`GPIO3`) | Cross-connect TX/RX |
+| **Flash Jumper** | **`IO0` ↔ `GND`** | **Short before flashing** to enter bootloader; **remove after flashing** and press `RST` to boot normally |
 
 ---
 
-## 二、 方式 1：源码编译烧录（VS Code + PlatformIO，推荐开发者）
+## 2. Method 1: Build & Flash from Source (VS Code + PlatformIO, Developers)
 
-1. 用 VS Code 打开项目目录 `firmware/espcam/`（需安装 **PlatformIO IDE** 插件）。
-2. 固件默认内置的 Wi-Fi 配置位于 [include/config.h](espcam/include/config.h)（支持先连路由器，15 秒连不上自动开启自身热点）：
+1. Open `firmware/espcam/` in VS Code (with the **PlatformIO IDE** extension installed).
+2. Default Wi-Fi settings are in [`include/config.h`](./espcam/include/config.h) (connects to your router first; falls back to AP mode after 15 seconds):
    ```cpp
-   #define WIFI_STA_SSID  "ANSV_Lab"    // 默认连接的 2.4GHz 路由器名称
-   #define WIFI_STA_PASS  "ansv2027"    // 默认连接的 2.4GHz 路由器密码
-   #define WIFI_AP_SSID   "nc-lamp"     // 连不上路由器时自动开启的热点名称
-   #define WIFI_AP_PASS   "nclamp123"   // 热点密码
-   #define MDNS_NAME      "lamp"        // 局域网 mDNS 域名：http://lamp.local
+   #define WIFI_STA_SSID  "ANSV_Lab"    // Default 2.4 GHz router SSID
+   #define WIFI_STA_PASS  "ansv2027"    // Default 2.4 GHz router password
+   #define WIFI_AP_SSID   "nc-lamp"     // Fallback AP SSID
+   #define WIFI_AP_PASS   "nclamp123"   // Fallback AP password
+   #define MDNS_NAME      "lamp"        // LAN mDNS host: http://lamp.local
    ```
-   - **免改代码直接用**：把你的 2.4GHz 路由器或手机热点设为 `ANSV_Lab` / `ansv2027` 即可自动接入；若周围没有该网络，开机 15 秒后用手机/电脑直接连接台灯热点 **`nc-lamp`**（密码 **`nclamp123`**），浏览器访问 **`192.168.4.1`**。
-   - **如需改连自家 Wi-Fi**：直接修改 `WIFI_STA_SSID` 与 `WIFI_STA_PASS` 后再编译烧录。
-3. **首次有线烧录**：
+   - **Zero-edit quick start**: Set a 2.4 GHz router/hotspot to `ANSV_Lab` / `ansv2027`, or wait 15 seconds after boot and connect to the lamp's fallback AP **`nc-lamp`** (password **`nclamp123`**), then open **`http://192.168.4.1`**.
+   - **Custom Wi-Fi**: Edit `WIFI_STA_SSID` and `WIFI_STA_PASS` before building.
+3. **First wired flash**:
    ```bash
    cd firmware/espcam
-   pio run -e espcam -t upload --upload-port COMx   # 将 COMx 替换为实际串口号，如 COM6
+   pio run -e espcam -t upload --upload-port COMx   # Replace COMx with your port, e.g. COM6
    ```
-4. **拔掉 `IO0-GND` 跳线并按 `RST` 重启**，串口监视器（波特率 `115200`）会打印分配到的局域网 IP（例如 `192.168.0.2`），浏览器访问该 IP 即可打开 **ANSV 具身智能机器人台灯控制台**。
+4. **Remove the `IO0-GND` jumper and press `RST`**. The serial monitor (`115200` baud) will print the assigned LAN IP (e.g. `192.168.0.2`). Open that IP in a browser to launch the **ANSV Robotic Lamp Web Console**.
 
 ---
 
-## 三、 方式 2：后续无线 OTA 升级（免拆灯头）
+## 3. Method 2: Wireless OTA Updates (No Disassembly)
 
-首次有线烧录完成后，后续改代码**无需再接任何串口线**：
-1. 确认 [platformio.ini](espcam/platformio.ini) 中 `[env:ota]` 的 `upload_port` 与台灯当前 IP 一致（例如 `192.168.0.2`）。
-2. 电脑与台灯处于同一局域网下，执行：
+Once the initial wired flash is complete, future updates require **no USB/serial cable**:
+1. Ensure `upload_port` under `[env:ota]` in [`platformio.ini`](./espcam/platformio.ini) matches the lamp's current IP (e.g. `192.168.0.2`).
+2. With your PC and lamp on the same LAN, run:
    ```bash
    cd firmware/espcam
    pio run -e ota -t upload
    ```
-3. **防变砖自救机制**：如果新固件在开机 `12 秒` 内连续崩溃重启 **3 次**，第 3 次会自动进入 **OTA 安全模式**（跳过舵机与摄像头初始化，仅保留 Wi-Fi 和无线 OTA），此时直接重新执行 `pio run -e ota -t upload` 即可无线救砖。
+3. **3-Boot OTA Safe Mode (Anti-Brick Recovery)**: If a bad firmware crashes and reboots **3 times consecutively within `12 seconds`** of boot, the 3rd boot automatically enters **OTA Safe Mode** (skipping servo and camera initialization, bringing up only Wi-Fi + OTA). Simply run `pio run -e ota -t upload` again to recover wirelessly.
 
 ---
 
-## 四、 方式 3：免编译直接烧录 `.bin`（适合普通复刻用户）
+## 4. Method 3: Flash Precompiled `.bin` Directly (No Compiler Needed)
 
-如果不装开发环境，可直接使用 **乐鑫官方烧录工具（Flash Download Tool）** 或 `esptool` 命令行烧录编译产物（位于 `.pio/build/espcam/`）：
+Use **Espressif Flash Download Tool** or `esptool` CLI with the build outputs from `.pio/build/espcam/`:
 
-| 文件名 | 烧录起始地址（Offset） |
+| File | Flash Offset |
 | :--- | :--- |
 | `bootloader.bin` | `0x1000` |
 | `partitions.bin` | `0x8000` |
 | `firmware.bin` | `0x10000` |
 
-**`esptool` 一键命令示例**（将 `COMx` 改为实际串口号）：
+**One-line `esptool` command** (replace `COMx` with your actual port):
 ```bash
 esptool --chip esp32 --port COMx --baud 460800 write_flash -z \
   0x1000 bootloader.bin \
   0x8000 partitions.bin \
   0x10000 firmware.bin
 ```
-*(Flash 参数：`DIO` / `40MHz` / `4MB`。)*
+*(Flash settings: `DIO` / `40 MHz` / `4 MB`.)*
 
 ---
 
-## 五、 常见烧录报错速查
-- **`Failed to connect to ESP32: Timed out waiting for packet header`**：
-  1. 检查 `IO0` 是否确实短接到 `GND`；
-  2. 检查 `U0T/U0R` 是否接反；
-  3. 确认 ESP32 的 `5V` 引脚有正常供电（电压表实测 ≥ 4.8V），按一下 `RST` 后再点上传。
-- **烧完后没反应 / 不进系统**：确认已**拔掉 `IO0-GND` 短接线**，再按一次 `RST` 复位。
+## 5. Common Flashing Errors
+- **`Failed to connect to ESP32: Timed out waiting for packet header`**:
+  1. Verify `IO0` is firmly shorted to `GND`;
+  2. Check that `U0T` / `U0R` are cross-connected to `RXD` / `TXD`;
+  3. Confirm `5V` rail voltage is `>= 4.8 V`, then press `RST` before uploading.
+- **No response / refuses to boot after flashing**: Verify you **removed the `IO0-GND` jumper**, then press `RST`.
