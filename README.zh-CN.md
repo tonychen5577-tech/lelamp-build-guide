@@ -36,6 +36,7 @@ lelamp-build-guide/
 | **4.1** | 上机装配必修课：FD 软件舵机 ID 烧录、2047 回中与串联实测 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04b-servo-id-calibration-and-power-on-test/) |
 | **4.2** | 打通机电经脉：ESP32-CAM 固件部署、灯带焊接与全系统联调 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04c-esp32-firmware-and-servo-driver/) |
 | **4.3** | 机械臂布线艺术与全机总装实战：隐藏线槽、100 mm 伸缩圈与零位标定 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/04-arm-wiring-assembly-and-calibration/) |
+| **5.1** | 赋予台灯“肌肉记忆”：手掰示教 2 分钟录制回放与无线防砖升级 | [阅读原文](https://ansv.net/knowledge-base/5dof-robotic-lamp/05-hand-teaching-replay-and-ota-safemode/) |
 
 ---
 
