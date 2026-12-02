@@ -17,7 +17,9 @@ Step-by-step hardware build guide, verified BOM, wiring diagrams, 3D-printing pr
 
 ![ANSV 3D Digital Twin Live Sync Demo](./diagrams/digital_twin_demo.gif)
 
-![ANSV Embodied AI Robotic Lamp Bilingual Web Console](./diagrams/ansv_lamp_web_ui_stage5.png)
+![ANSV 3D Digital Twin Console (EN)](./diagrams/3d_twin_en.png)
+
+![ANSV Embodied AI Robotic Lamp Web Console (EN)](./diagrams/web_ui_en.png)
 
 ---
 

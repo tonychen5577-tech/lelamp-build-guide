@@ -17,7 +17,9 @@
 
 ![ANSV 3D 数字孪生实时联动演示](./diagrams/digital_twin_demo.gif)
 
-![ANSV 具身智能机器人台灯双语 Web 控制台](./diagrams/ansv_lamp_web_ui_stage5.png)
+![ANSV 3D 数字孪生控制台（中文界面）](./diagrams/3d_twin_zh.png)
+
+![ANSV 具身智能机器人台灯 Web 控制台（中文界面）](./diagrams/web_ui_zh.png)
 
 ---
 
