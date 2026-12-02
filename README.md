@@ -8,10 +8,14 @@ Step-by-step hardware build guide, verified BOM, wiring diagrams, 3D-printing pr
 
 ## ✨ What's New (ANSV Enhancements Over Upstream)
 
+- **3D Digital Twin Live Sync (`digital_twin/`)** ([EN Guide](./digital_twin/README.md) | [中文说明](./digital_twin/README.zh-CN.md)): Real-time Three.js URDF/STL twin (`EN / 中文` UI) with `10 Hz` Real→3D pose mirroring, 3D→Real slider teleoperation, **47-LED per-segment volumetric light cone**, X-ray servo view, and one-click `start_twin.bat`.
+- **25 Hz Calibrated Stall-Hold Guard & Live Current/Load Curve** ([Calibration Log](./firmware/STALL_AND_MOTION_CALIBRATION.md)): Empirically calibrated from 9 empty-load baseline actions (`520 mA / 60%` 75ms soft trigger, `700 mA / 72%` instant stop). Gravity-bearing joints (`shoulder/elbow/wrist`) hold pose safely without dropping, while non-gravity axes (`yaw/roll`) yield to `0 mA` immediately. Supports `Auto` motion recording to `CSV` and `1200×420 PNG`.
 - **Teach-by-Hand 2-Minute Trajectory Replay** ([Chapter 5.1](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/05-hand-teaching-replay-and-ota-safemode/)): Put all 5 servos in torque-off mode, pose the lamp manually, record at 20 Hz for up to 2 minutes, and play back in **Constant-Speed Smooth** or **1:1 Original-Speed** mode (`0.5×–2.0×`, loop, script export with WS2812B lighting).
 - **Single-Screen Bilingual Web Console (`EN / 中文`)**: Zero-scroll 3-column UI combining WS2812B lighting scenes, 5-axis sliders, 8-column live servo telemetry, vision stream, and teach-replay controls.
 - **3-Boot OTA Safe Mode**: Automatically enters minimal Wi-Fi + OTA recovery mode after 3 consecutive boot crashes within 12 seconds so sealed lamp heads never require teardown.
 - **Ready-to-Build Hardware Package**: 17 STL parts ([`stl/`](./stl/)), 6-plate Voron 2.4 / OrcaSlicer project ([`slicing/lamp-voron24-pla.3mf`](./slicing/lamp-voron24-pla.3mf)), verified BOM ledger ([`ANSV-LeLamp-BOM.xlsx`](./bom/ANSV-LeLamp-BOM.xlsx)), and bilingual [`FLASH_GUIDE`](./firmware/FLASH_GUIDE.md).
+
+![ANSV 3D Digital Twin Live Sync Demo](./diagrams/digital_twin_demo.gif)
 
 ![ANSV Embodied AI Robotic Lamp Bilingual Web Console](./diagrams/ansv_lamp_web_ui_stage5.png)
 
@@ -36,6 +40,8 @@ This repository organizes all verified diagrams, BOM notes, and future `.3mf` sl
 lelamp-build-guide/
 ├── README.md                      # Project overview (English)
 ├── README.zh-CN.md                # Project overview (Chinese)
+├── start_twin.bat                 # One-click Windows launcher for 3D Digital Twin
+├── digital_twin/                  # Standalone Three.js 3D Digital Twin (EN / ZH UI, URDF + 18 STLs)
 ├── bom/
 │   ├── bom-checklist.md           # Verified BOM, unit prices & procurement pitfalls
 │   └── ANSV-LeLamp-BOM.xlsx       # Complete purchase ledger (net unit vs. full kit)

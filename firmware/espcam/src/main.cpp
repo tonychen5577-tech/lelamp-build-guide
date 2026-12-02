@@ -153,7 +153,7 @@ static const Key K_REACH[]    = { {{0, 35, 40, -30, 0}, 2000} };
 static const Key K_WAKE[]     = { {{0, 80, -70, 70, 0}, 2500}, {{_, _, _, _, _}, 600}, {{_, _, _, _, 35}, 900}, {{_, _, _, _, _}, 500}, {{_, _, _, _, -35}, 1000}, {{_, _, _, _, _}, 500}, {{_, _, _, _, 0}, 800} };
 static const Key K_SCAN[]     = { {{-70, _, _, _, -20}, 1600}, {{_, _, _, 60, _}, 500}, {{_, _, _, 70, _}, 500}, {{70, _, _, _, 20}, 2200}, {{_, _, _, 60, _}, 500}, {{_, _, _, 70, _}, 500}, {{0, _, _, _, 0}, 1400} };
 static const Key K_SPIN[]     = { {{0, 90, 0, 0, 0}, 1500}, {{90, _, _, _, -60}, 1300}, {{-90, _, _, _, 60}, 2200}, {{0, _, _, _, 0}, 1300} };
-static const Key K_BOUNCE[]   = { {{_, 100, -15, _, _}, 300}, {{_, 80, 15, _, _}, 300}, {{_, 100, -15, _, _}, 300}, {{_, 80, 15, _, _}, 300}, {{0, 90, 0, 0, 0}, 500} };
+static const Key K_BOUNCE[]   = { {{0, 90, 0, 0, 0}, 900}, {{_, 94, -8, _, _}, 650}, {{_, 84, 8, _, _}, 650}, {{_, 94, -8, _, _}, 650}, {{_, 84, 8, _, _}, 650}, {{0, 90, 0, 0, 0}, 700} };
 // no: shake the head sideways = yaw, relative to the current pose. yes: nod = wrist pitch, down first (+ = towards the desk).
 #define R true, 150
 static const Key K_NO[]       = { {{-12, _, _, _, _}, 260, R}, {{12, _, _, _, _}, 300, R}, {{-12, _, _, _, _}, 300, R}, {{12, _, _, _, _}, 300, R}, {{0, _, _, _, _}, 260, R} };
@@ -201,10 +201,10 @@ static constexpr int MAX_REC = 2400;  // 2 min @ 20Hz (~28.8 KB in PSRAM)
 static RecFrame* recBuf = nullptr;
 static int recCap = 0;
 static int recCount = 0;
-static bool recActive = false, repActive = false, repLoop = false, repSteady = true;
+static bool recActive = false, repActive = false, repLoop = false, repSteady = true, parkActive = false;
 static float repRate = 1.0f;
 static int repPhase = 0, repIdx = 0;
-static uint32_t recLastMs = 0, repPhaseT0 = 0, repLastTick = 0, repAccMs = 0;
+static uint32_t recLastMs = 0, repPhaseT0 = 0, repLastTick = 0, repAccMs = 0, parkT0 = 0;
 static uint16_t recSavedSpeed = 900;
 static uint8_t recSavedAcc = 40;
 
@@ -299,6 +299,71 @@ static void tickRecord(uint32_t now) {
   }
 }
 
+static void startSafePark() {
+  if (!torque) return;
+  if (parkActive) { parkActive = false; setTorque(false); return; }  // 2nd click = immediate off
+  repActive = false; recActive = false; actIdx = -1;
+  speed = 700; acc = 30;
+  target[J_SHOULDER] = -9.2f;
+  target[J_ELBOW]    = 101.9f;
+  target[J_WRIST]    = 108.0f;
+  target[J_ROLL]     = 0.0f;
+  parkT0 = millis();
+  parkActive = true;
+}
+
+static bool stallGuard = true;
+static int8_t stallJoint = -1;
+static uint32_t stallOverMs[NJ] = {0};
+
+static void tickStallGuard(uint32_t now) {
+  if (!stallGuard || !torque || parkActive || recActive || diagBusy) {
+    for (int j = 0; j < NJ; j++) stallOverMs[j] = 0;
+    return;
+  }
+  for (int j = 0; j < NJ; j++) {
+    if (!online[j] || !jstat[j].ok) { stallOverMs[j] = 0; continue; }
+    int ld = abs((int)jstat[j].load);
+    int ma = abs((int)(jstat[j].current * 6.5f));
+    float err = target[j] - toDeg(j, jstat[j].pos);
+    bool hard = (ma >= 700 || ld >= 720);
+    bool soft = (ma >= 520 || (ld >= 600 && fabsf(err) >= 2.0f));
+    if (hard || soft) {
+      if (stallOverMs[j] == 0) stallOverMs[j] = now;
+      if (hard || now - stallOverMs[j] >= 75) {
+        actIdx = -1; repActive = false; parkActive = false;
+        speed = 300; acc = 20;
+        for (int k = 0; k < NJ; k++) {
+          if (!online[k] || !jstat[k].ok) continue;
+          float cur = toDeg(k, jstat[k].pos);
+          if (k == j) cur = clampJ(k, cur - (err > 0 ? 1.0f : -1.0f));
+          target[k] = cur;
+        }
+        pushTargets(0, true);
+        if (j == J_YAW || j == J_ROLL) bus.writeByte(JT[j].id, feetech::REG_TORQUE, 0);
+        stallJoint = j;
+        lastMsg = String("Stall hold: ") + JT[j].name;
+        for (int k = 0; k < NJ; k++) stallOverMs[k] = 0;
+        break;
+      }
+    } else {
+      stallOverMs[j] = 0;
+    }
+  }
+}
+
+static void tickSafePark(uint32_t now) {
+  if (!parkActive) return;
+  bool arrived = true;
+  for (int j = 1; j < NJ; j++) {
+    if (online[j] && jstat[j].ok && fabsf(toDeg(j, jstat[j].pos) - target[j]) > 3.0f) { arrived = false; break; }
+  }
+  if ((arrived && now - parkT0 >= 300) || now - parkT0 >= 3500) {
+    parkActive = false;
+    setTorque(false);
+  }
+}
+
 static void tickReplay(uint32_t now) {
   if (!repActive) return;
   if (repPhase == 0) {
@@ -354,6 +419,7 @@ static String statusJson(bool withFrame) {
   d["up"] = millis() / 1000; d["heap"] = ESP.getFreeHeap(); d["torque"] = torque; d["speed"] = speed; d["acc"] = acc;
   d["action"] = actIdx >= 0 ? ACTIONS[actIdx].name : ""; d["floorBlocked"] = floorBlocked;
   d["rec"] = recActive; d["rep"] = repActive; d["recN"] = recCount; d["recMs"] = recTotalMs();
+  d["stallGuard"] = stallGuard; d["stallJoint"] = stallJoint >= 0 ? JT[stallJoint].name : "";
   if (lastMsg.length()) { d["msg"] = lastMsg; }
   JsonObject w = d["wifi"].to<JsonObject>(); w["ap"] = apMode; w["ssid"] = ssidStr; w["ip"] = ipStr; w["rssi"] = apMode ? 0 : WiFi.RSSI();
   JsonObject l = d["led"].to<JsonObject>();
@@ -405,17 +471,42 @@ static void applyCalib(JsonVariantConst v) {
   }
   lastMsg = s;
 }
+static void clearStall() {
+  if (stallJoint == J_YAW || stallJoint == J_ROLL) {
+    if (torque && online[stallJoint]) {
+      jstat[stallJoint] = bus.status(JT[stallJoint].id);
+      if (jstat[stallJoint].ok) {
+        target[stallJoint] = toDeg(stallJoint, jstat[stallJoint].pos);
+        sent[stallJoint] = target[stallJoint];
+        bus.writeWord(JT[stallJoint].id, feetech::REG_GOAL_POS, (uint16_t)jstat[stallJoint].pos);
+      }
+      bus.writeByte(JT[stallJoint].id, feetech::REG_TORQUE, 1);
+    }
+  }
+  stallJoint = -1;
+}
+
 static void applyCommand(JsonVariantConst d) {
-  if (d["pose"].is<JsonObjectConst>()) applyPose(d["pose"]);
+  if (d["pose"].is<JsonObjectConst>()) { clearStall(); applyPose(d["pose"]); }
   if (d["led"].is<JsonObjectConst>()) applyLed(d["led"]);
-  if (d["action"].is<const char*>()) startAction(d["action"].as<const char*>());
-  if (d["name"].is<const char*>()) startAction(d["name"].as<const char*>());      // POST /api/action {"name":..}
-  if (d["torque"].is<bool>()) setTorque(d["torque"].as<bool>());
-  if (d["on"].is<bool>()) setTorque(d["on"].as<bool>());                          // POST /api/torque {"on":..}
+  if (d["action"].is<const char*>()) { clearStall(); startAction(d["action"].as<const char*>()); }
+  if (d["name"].is<const char*>()) { clearStall(); startAction(d["name"].as<const char*>()); }      // POST /api/action {"name":..}
+  if (d["torque"].is<bool>()) {
+    stallJoint = -1;
+    if (d["torque"].as<bool>()) { parkActive = false; setTorque(true); }
+    else startSafePark();
+  }
+  if (d["on"].is<bool>()) {
+    stallJoint = -1;
+    if (d["on"].as<bool>()) { parkActive = false; setTorque(true); }
+    else startSafePark();
+  }                          // POST /api/torque {"on":..}
   if (d["calib"].is<JsonArrayConst>()) applyCalib(d["calib"]);
   if (d["joints"].is<JsonArrayConst>()) applyCalib(d["joints"]);                  // POST /api/calib {"joints":[..]}
-  if (d["rec"].is<bool>()) startRecord(d["rec"].as<bool>());
-  if (d["rep"].is<bool>()) startReplay(d["rep"].as<bool>(), d["loop"] | false, d["rate"] | 1.0f, d["steady"] | true);
+  if (d["rec"].is<bool>()) { clearStall(); startRecord(d["rec"].as<bool>()); }
+  if (d["rep"].is<bool>()) { clearStall(); startReplay(d["rep"].as<bool>(), d["loop"] | false, d["rate"] | 1.0f, d["steady"] | true); }
+  if (d["stall_guard"].is<bool>()) { stallGuard = d["stall_guard"].as<bool>(); if (!stallGuard) clearStall(); }
+  if (d["clear_stall"].is<bool>()) clearStall();
 }
 
 static void onWsEvent(AsyncWebSocket*, AsyncWebSocketClient* client, AwsEventType type, void* arg, uint8_t* data, size_t len) {
@@ -614,6 +705,7 @@ void loop() {
     lastMotion = now;
     tickAction();
     tickReplay(now);
+    tickSafePark(now);
     pushTargets();
     // Motion for the reactive effect, from the servos themselves: measured speed (also when moved by hand)
     // plus the distance still to travel to the target. Direction from yaw and head roll.
@@ -632,9 +724,14 @@ void loop() {
     ring.p.roll += (roll - ring.p.roll) * 0.25f;                                    // smooth between the 10 Hz readings
   }
   if (now - lastLed >= 1000 / LED_FPS) { lastLed = now; ring.render(now / 1000.0f); }
+  static uint32_t lastSense = 0;
+  if (!diagBusy && !recActive && now - lastSense >= 40) {
+    lastSense = now;
+    for (int j = 0; j < NJ; j++) if (online[j]) jstat[j] = bus.status(JT[j].id);
+    tickStallGuard(now);
+  }
   if (now - lastTele >= TELEMETRY_MS) {
     lastTele = now;
-    if (!diagBusy) for (int j = 0; j < NJ; j++) if (online[j]) jstat[j] = bus.status(JT[j].id);
     if (ctDirty && now - ctDirty > 1500) { prefs.putUShort("ct", ring.p.ct); ctDirty = 0; }   // save once the slider rests
     ws.cleanupClients();
     if (ws.count()) ws.textAll(statusJson(true));

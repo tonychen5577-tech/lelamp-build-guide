@@ -8,10 +8,14 @@
 
 ## ✨ 相比原版的核心增强（ANSV 衍生版亮点）
 
+- **3D 数字孪生实时联动（`digital_twin/`）**（[中文说明](./digital_twin/README.zh-CN.md) | [English](./digital_twin/README.md)）：基于 Three.js 构建的网页端 URDF/STL 数字孪生体（支持 **`EN / 中文`** 双语切换），实现真机 `10 Hz` 实→虚镜像、3D 滑块虚→实遥控、**47 颗灯珠逐段彩色体积光柱**、透视 X 光看舵机与一键启动（`start_twin.bat`）。
+- **25 Hz 实测标定防撞保护与实时电流/负载曲线**（[标定实录](./firmware/STALL_AND_MOTION_CALIBRATION.md)）：基于 9 个空载动作实测基线标定（轻度 `520 mA / 60%` 持续 `75ms`、硬碰 `700 mA / 72%` 瞬停）。**承重重力轴（肩/肘/腕）悬停不砸桌，非承重轴（转盘/滚转）瞬间泄力至 `0 mA`**；前端支持 **`自动录`** 一键导出 `CSV` 与 `1200×420` 高清 `PNG`。
 - **手掰示教 2 分钟录制与双模式回放**（[5.1 实战详解](https://ansv.net/knowledge-base/5dof-robotic-lamp/05-hand-teaching-replay-and-ota-safemode/)）：一键卸力后直接用手掰动机械臂示教，后台 20 Hz 采样最长支持 **2 分钟** 轨迹录制；支持 **匀速平滑模式** 与 **1:1 原速模式**、`0.5×～2.0×` 倍速、循环播放与 WS2812B 灯效混编。
 - **一屏三栏中英双语 Web 控制台（`EN / 中文`）**：无需滚屏即可同时操控环形光效、五轴滑块、8 列总线实时遥测与示教回放区。
 - **3 次异常重启 OTA 安全模式**：开机 12 秒内连续崩溃重启 3 次自动进入纯 Wi-Fi + OTA 救砖模式，封闭灯头无需拆壳接杜邦线。
 - **开箱即用工程包**：全套 17 件 STL（[`stl/`](./stl/)）、Voron 2.4 6 盘切片工程（[`lamp-voron24-pla.3mf`](./slicing/lamp-voron24-pla.3mf)）、实付 BOM 总账（[`ANSV-LeLamp-BOM.xlsx`](./bom/ANSV-LeLamp-BOM.xlsx)）及中英双语烧录指南（[`FLASH_GUIDE.zh-CN.md`](./firmware/FLASH_GUIDE.zh-CN.md)）。
+
+![ANSV 3D 数字孪生实时联动演示](./diagrams/digital_twin_demo.gif)
 
 ![ANSV 具身智能机器人台灯双语 Web 控制台](./diagrams/ansv_lamp_web_ui_stage5.png)
 
@@ -23,6 +27,8 @@
 lelamp-build-guide/
 ├── README.md                      # 英文主页
 ├── README.zh-CN.md                # 中文主页
+├── start_twin.bat                 # Windows 一键启动 3D 数字孪生脚本
+├── digital_twin/                  # 独立 Three.js 3D 数字孪生包（中英双语界面、URDF + 18 个 STL）
 ├── bom/
 │   ├── bom-checklist.md           # 实付 BOM 清单、采购规格与避坑红线
 │   └── ANSV-LeLamp-BOM.xlsx       # 实付完整 BOM 总账（单台净物料 vs 从零全套）
