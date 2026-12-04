@@ -1,6 +1,6 @@
 # LeLamp Build Guide (5-DOF Embodied AI Robotic Lamp)
 
-[中文文档 (Chinese)](./README.zh-CN.md) | [Full Illustrated Manual (EN)](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/) | [完整图文专栏 (中文)](https://ansv.net/knowledge-base/5dof-robotic-lamp/)
+[中文文档 (Chinese)](./README.zh-CN.md) | [Changelog](./CHANGELOG.md) | [Full Illustrated Manual (EN)](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/) | [完整图文专栏 (中文)](https://ansv.net/knowledge-base/5dof-robotic-lamp/)
 
 Step-by-step hardware build guide, verified BOM, wiring diagrams, 3D-printing profiles, and **enhanced ESP32-CAM firmware** for the **5-DOF LeLamp** desktop robotic lamp, derived from the MIT-licensed [`norma-core/norma-core`](https://github.com/norma-core/norma-core).
 

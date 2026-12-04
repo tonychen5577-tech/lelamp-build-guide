@@ -1,6 +1,6 @@
 # LeLamp 5-DOF 具身智能机器人台灯复现指南
 
-[English](./README.md) | [完整图文专栏 (ansv.net)](https://ansv.net/knowledge-base/5dof-robotic-lamp/) | [English Manual](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/)
+[English](./README.md) | [更新日志 (Changelog)](./CHANGELOG.md) | [完整图文专栏 (ansv.net)](https://ansv.net/knowledge-base/5dof-robotic-lamp/) | [English Manual](https://ansv.net/en/knowledge-base/5dof-robotic-lamp/)
 
 本仓库整理了 5-DOF 桌面机器人台灯（**LeLamp**，基于 MIT 协议开源项目 [`norma-core/norma-core`](https://github.com/norma-core/norma-core) 衍生开发）的**全套结构件 STL、OrcaSlicer 切片工程、实付 BOM、高清接线图谱**，以及深度重构的 **ESP32-CAM 示教回放固件与双语 Web 控制台**。
 
