@@ -644,7 +644,7 @@ static void setupWifi() {
   while (WiFi.status() != WL_CONNECTED && millis() - t0 < WIFI_STA_TIMEOUT_MS) { delay(100); ring.p.mode = leds::SCANNER; ring.render(millis() / 1000.0f); }
   if (WiFi.status() == WL_CONNECTED) { apMode = false; ssidStr = WIFI_STA_SSID; ipStr = WiFi.localIP().toString(); }
   else {
-    WiFi.disconnect(true); WiFi.mode(WIFI_AP);
+    WiFi.disconnect(false); WiFi.mode(WIFI_AP_STA);
     WiFi.softAP(WIFI_AP_SSID, strlen(WIFI_AP_PASS) >= 8 ? WIFI_AP_PASS : NULL);
     apMode = true; ssidStr = WIFI_AP_SSID; ipStr = WiFi.softAPIP().toString();
   }
@@ -655,6 +655,24 @@ static void setupWifi() {
   ArduinoOTA.begin();
   ring.p.mode = leds::SPARKLE;
   Serial.printf("wifi: %s %s ip %s\n", apMode ? "AP" : "STA", ssidStr.c_str(), ipStr.c_str());
+}
+
+static void tickWifi(uint32_t now) {
+  static uint32_t lastTry = 0;
+  if (WiFi.status() == WL_CONNECTED) {
+    if (apMode) {
+      apMode = false; ssidStr = WIFI_STA_SSID; ipStr = WiFi.localIP().toString();
+      WiFi.softAPdisconnect(true); WiFi.mode(WIFI_STA);
+      MDNS.end(); MDNS.begin(MDNS_NAME); MDNS.addService("http", "tcp", 80);
+      Serial.printf("wifi: STA recovered ip %s\n", ipStr.c_str());
+    }
+    return;
+  }
+  if (!apMode && now - lastTry >= 15000) {
+    lastTry = now; WiFi.reconnect();
+  } else if (apMode && WiFi.softAPgetStationNum() == 0 && now - lastTry >= 15000) {
+    lastTry = now; WiFi.begin(WIFI_STA_SSID, WIFI_STA_PASS);
+  }
 }
 
 // ---------------------------------------------------------------- main
@@ -695,6 +713,7 @@ void loop() {
   static uint32_t lastLed = 0, lastTele = 0, lastMotion = 0;
   uint32_t now = millis();
   ArduinoOTA.handle();
+  tickWifi(now);
   if (!bootCleared && now > 12000) {
     bootCleared = true;
     prefs.putUChar("boot", 0);
