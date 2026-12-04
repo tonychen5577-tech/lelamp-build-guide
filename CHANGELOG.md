@@ -4,9 +4,13 @@ All notable firmware, 3D Digital Twin, and hardware documentation updates for **
 
 ---
 
-## [2026-12-04] Wi-Fi Background Auto-Reconnect / 断网与先通电自动重连
-- **EN**: Switched AP fallback from `WIFI_AP` to `WIFI_AP_STA` with a non-blocking `15s` `tickWifi()` background poll. Powering on the lamp before the router/hotspot starts (or after a router reboot) now automatically connects to STA, closes the temporary AP, and restarts mDNS (`lamp.local`) without rebooting the lamp.
-- **中文**：将配网兜底从纯 `WIFI_AP` 改为 **`WIFI_AP_STA` 共存模式** + 每 `15s` 非阻塞后台轮询（`tickWifi()`）。先给台灯通电再开 Wi-Fi、或路由器重启后，无需重启台灯即可自动连回局域网并重建 mDNS。
+## [2026-12-04] Wi-Fi Auto-Reconnect & Vision Gesture Control / Wi-Fi 自动重连与视觉手势交互
+- **EN**:
+  - Added **`vision/gesture_control.py`** (MediaPipe HandLandmarker + OpenCV + WebSocket): supports 5 gestures (**Open Palm** light ON, **Fist** light OFF, **Peace** cycle LED effects, **Thumbs Up** nod `yes`, **Point** finger-tracking spotlight on `yaw` & `wrist`).
+  - Switched AP fallback from `WIFI_AP` to `WIFI_AP_STA` with a non-blocking `15s` `tickWifi()` background poll. Powering on the lamp before the router/hotspot starts (or after a router reboot) now automatically connects to STA, closes the temporary AP, and restarts mDNS (`lamp.local`) without rebooting the lamp.
+- **中文**：
+  - 新增 **`vision/gesture_control.py`** 隔空手势控制与指尖追踪程序（MediaPipe + OpenCV + WebSocket）：支持 **张手开灯、握拳关灯、剪刀手切灯效、点赞点头、单指追踪照明（指哪照哪）**。
+  - 将配网兜底从纯 `WIFI_AP` 改为 **`WIFI_AP_STA` 共存模式** + 每 `15s` 非阻塞后台轮询（`tickWifi()`）。先给台灯通电再开 Wi-Fi、或路由器重启后，无需重启台灯即可自动连回局域网并重建 mDNS。
 
 ---
 
